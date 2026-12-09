@@ -1,0 +1,209 @@
+===== Growth contributors by destination =====
+                          avg0809     y2015      y2023      delta  share_of_growth
+country_of_asylum                                                                 
+United States of America  38693.5  135976.0  1176051.0  1137357.5            0.412
+Germany                   24922.5  441898.0   329104.0   304181.5            0.110
+Egypt                      2429.5   21117.0   183051.0   180621.5            0.065
+Spain                      3752.0   14868.0   163192.0   159440.0            0.058
+Mexico                      479.5    3408.0   140979.0   140499.5            0.051
+Canada                    34372.0   16560.0   146739.0   112367.0            0.041
+Italy                     23947.0   83225.0   130547.0   106600.0            0.039
+Kenya                     11744.5   15757.0    92937.0    81192.5            0.029
+France                    54064.0   74178.0   124056.0    69992.0            0.025
+Austria                       NaN   85783.0    59215.0    59215.0            0.021
+                    avg0809     y2015    y2023     delta  share_of_growth
+country_of_asylum                                                        
+Malaysia            17028.0   22050.0  10133.0   -6895.0           -0.002
+Norway              24205.0   30503.0   5165.0  -19040.0           -0.007
+Sweden              32321.0  156330.0   8417.0  -23904.0           -0.009
+South Africa       214764.0   62130.0      NaN -214764.0           -0.078
+South Africa N by year: {2006: 53345, 2007: 45638, 2008: 207202, 2009: 222326, 2010: 180617, 2011: 106881, 2012: 82042, 2013: 69976, 2014: 71897, 2015: 62130, 2016: 35349, 2017: 24162, 2018: 8377, 2019: 26433, 2020: 2406, 2022: 2499}
+
+===== Protection-rate variants =====
+mismatch rows: 444 | dec_total in them: 150338 | sum of (total - parts): 16579
+dec_pc volumes: {'C': 2500888, 'P': 31234664}
+                                                 decisions  substantive  recog  protect  closed_share  closed_share_alt
+ALL 2000-2025                                   33735552.0   23249352.0  0.329    0.465         0.310             0.310
+2000-2024 (drop partial 2025)                   32661562.0   22554556.0  0.328    0.466         0.309             0.309
+persons only                                    31234664.0   21600837.0  0.331    0.474         0.308             0.308
+cases only                                       2500888.0    1648515.0  0.305    0.347         0.340             0.340
+drop mismatch rows                              33585214.0   23142553.0  0.329    0.466         0.311             0.311
+first-instance-type levels (FI,NA,FA,IN,EO,TA)  27401424.0   19431780.0  0.360    0.507         0.291             0.291
+FI only                                         18425827.0   13495683.0  0.351    0.487         0.267             0.267
+appeal/review (AR,JR,RA,BL,CA)                   6324402.0    3810701.0  0.170    0.250         0.395             0.396
+persons, no mismatch, FI                        17917230.0   13118182.0  0.354    0.490         0.268             0.268
+procedure G                                     31000870.0   21651910.0  0.299    0.443         0.301             0.301
+procedure U (UNHCR)                              2512206.0    1440981.0  0.736    0.763         0.426             0.426
+procedure J                                       222476.0     156461.0  0.731    0.817         0.297             0.297
+2000-2009                                        8574446.0    6313300.0  0.259    0.356         0.263             0.263
+2010-2014                                        4686704.0    3558592.0  0.295    0.450         0.238             0.239
+2015-2019                                        9876750.0    6540050.0  0.350    0.517         0.338             0.338
+2020-2024                                        9523662.0    6142614.0  0.396    0.533         0.355             0.355
+year range of protect rate (all levels): {2000: 0.35, 2001: 0.36, 2002: 0.3, 2003: 0.27, 2004: 0.29, 2005: 0.36, 2006: 0.39, 2007: 0.45, 2008: 0.4, 2009: 0.47, 2010: 0.39, 2011: 0.38, 2012: 0.37, 2013: 0.43, 2014: 0.59, 2015: 0.58, 2016: 0.6, 2017: 0.49, 2018: 0.44, 2019: 0.46, 2020: 0.46, 2021: 0.48, 2022: 0.55, 2023: 0.59, 2024: 0.55, 2025: 0.44}
+unweighted mean across asylum countries (>=10k substantive, 2015+) of protect rate: 0.625
+level mix (share of dec_total 2015+) top countries:
+ dec_level                                             AR    EO    FA    FI    IN    JR    NA    RA
+country_of_asylum                                                                                 
+Austria                                             0.00  0.00  1.00  0.00  0.00  0.00  0.00  0.00
+Brazil                                              0.00  0.00  0.08  0.92  0.00  0.00  0.00  0.00
+Canada                                              0.18  0.00  0.00  0.82  0.00  0.00  0.00  0.00
+France                                              0.30  0.00  0.00  0.70  0.00  0.00  0.00  0.00
+Germany                                             0.00  0.00  0.00  0.22  0.00  0.27  0.44  0.07
+Greece                                              0.22  0.00  0.00  0.78  0.00  0.00  0.00  0.00
+Italy                                               0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.00
+Mexico                                              0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.00
+South Africa                                        0.60  0.00  0.06  0.34  0.00  0.00  0.00  0.00
+Spain                                               0.00  0.00  0.00  1.00  0.00  0.00  0.00  0.00
+Sweden                                              0.26  0.00  0.00  0.62  0.00  0.04  0.00  0.08
+Türkiye                                             0.00  0.00  0.00  0.99  0.00  0.00  0.00  0.00
+United Kingdom of Great Britain and Northern Ir...  0.12  0.00  0.00  0.86  0.00  0.00  0.00  0.03
+United States of America                            0.09  0.49  0.00  0.00  0.42  0.00  0.00  0.00
+decisions / new applications 2015-24, top:
+                                                     dec_total       fi   new_apps  ratio  fi_ratio
+country_of_asylum                                                                                 
+Germany                                               4192250  2759786  2694380.0   1.56      1.02
+France                                                1684920  1168424  1030163.0   1.64      1.13
+United States of America                              1651700  1498660  4096384.0   0.40      0.37
+South Africa                                          1318873   528958   161356.0   8.17      3.28
+Italy                                                  721327   721327   839497.0   0.86      0.86
+Greece                                                 641240   498065   474216.0   1.35      1.05
+United Kingdom of Great Britain and Northern Ir...     542215   462956   567202.0   0.96      0.82
+Spain                                                  552407   552407   840490.0   0.66      0.66
+Sweden                                                 525106   327208   281969.0   1.86      1.16
+Türkiye                                                526145   523171   600027.0   0.88      0.87
+Canada                                                 458840   374097   659192.0   0.70      0.57
+Brazil                                                 404459   404459   428221.0   0.94      0.94
+Austria                                                416561   416561   420567.0   0.99      0.99
+Mexico                                                 329487   329487   638027.0   0.52      0.52
+
+===== Leave-one-out expected rates =====
+
+[main spec, all levels, 2015+, >=100k] n=23 corr incl=0.856 | corr LOO=0.587 | spearman LOO=0.647 | R2 LOO=0.34 | mean abs gap incl=0.108 LOO=0.152 | sd actual=0.253
+                                                          sub  actual  exp_incl  exp_loo  loo_coverage  own_share_wavg  gap_incl  gap_loo
+country_of_asylum                                                                                                                        
+South Africa                                         247852.0   0.111     0.358    0.443           1.0           0.262    -0.247   -0.332
+Japan                                                106639.0   0.062     0.336    0.378           1.0           0.175    -0.275   -0.317
+Sweden                                               432348.0   0.387     0.580    0.595           1.0           0.076    -0.194   -0.209
+Belgium                                              247383.0   0.449     0.566    0.571           1.0           0.042    -0.117   -0.122
+France                                              1683643.0   0.294     0.378    0.404           1.0           0.280    -0.084   -0.110
+Australia                                            269545.0   0.256     0.283    0.335           1.0           0.368    -0.027   -0.078
+Spain                                                600184.0   0.478     0.515    0.534           1.0           0.323    -0.037   -0.056
+Germany                                             3073207.0   0.554     0.585    0.598           1.0           0.424    -0.030   -0.043
+United States of America                             790676.0   0.425     0.402    0.448           1.0           0.338     0.024   -0.023
+Greece                                               424187.0   0.504     0.519    0.520           1.0           0.076    -0.015   -0.015
+Egypt                                                134830.0   0.757     0.760    0.761           1.0           0.226    -0.003   -0.005
+Netherlands (Kingdom of the)                         177511.0   0.684     0.661    0.659           1.0           0.031     0.023    0.024
+Italy                                                738592.0   0.311     0.291    0.285           1.0           0.233     0.019    0.026
+United Kingdom of Great Britain and Northern Ir...   526484.0   0.497     0.458    0.451           1.0           0.099     0.039    0.046
+Austria                                              302762.0   0.675     0.614    0.611           1.0           0.056     0.061    0.064
+Türkiye                                              159167.0   0.655     0.588    0.578           1.0           0.084     0.067    0.077
+Switzerland                                          180712.0   0.716     0.609    0.605           1.0           0.044     0.107    0.111
+Malaysia                                             140326.0   0.854     0.775    0.661           1.0           0.646     0.079    0.193
+Uganda                                               330435.0   0.885     0.724    0.671           1.0           0.257     0.161    0.214
+Brazil                                               166112.0   0.939     0.768    0.708           1.0           0.239     0.171    0.231
+Canada                                               439046.0   0.626     0.368    0.327           1.0           0.142     0.257    0.299
+Mexico                                               204870.0   0.734     0.480    0.341           1.0           0.288     0.254    0.393
+Russian Federation                                   322114.0   0.988     0.807    0.479           1.0           0.629     0.181    0.510
+
+[origin x YEAR expected, LOO] n=23 corr incl=0.891 | corr LOO=0.627 | spearman LOO=0.662 | R2 LOO=0.39 | mean abs gap incl=0.095 LOO=0.148 | sd actual=0.253
+                                                          sub  actual  exp_loo  gap_loo  loo_coverage
+country_of_asylum                                                                                    
+Japan                                                106639.0   0.062    0.418   -0.356         1.000
+South Africa                                         247852.0   0.111    0.427   -0.317         0.995
+Sweden                                               432348.0   0.387    0.577   -0.190         1.000
+Belgium                                              247383.0   0.449    0.575   -0.126         1.000
+France                                              1683643.0   0.294    0.411   -0.117         1.000
+Australia                                            269545.0   0.256    0.353   -0.096         0.985
+Spain                                                600184.0   0.478    0.527   -0.049         1.000
+Germany                                             3073207.0   0.554    0.589   -0.035         1.000
+United States of America                             790676.0   0.425    0.435   -0.010         1.000
+Greece                                               424187.0   0.504    0.507   -0.003         1.000
+Netherlands (Kingdom of the)                         177511.0   0.684    0.666    0.018         1.000
+Egypt                                                134830.0   0.757    0.723    0.034         1.000
+United Kingdom of Great Britain and Northern Ir...   526484.0   0.497    0.452    0.045         1.000
+Türkiye                                              159167.0   0.655    0.608    0.047         1.000
+Italy                                                738592.0   0.311    0.258    0.052         1.000
+Austria                                              302762.0   0.675    0.601    0.074         1.000
+Switzerland                                          180712.0   0.716    0.604    0.112         1.000
+Brazil                                               166112.0   0.939    0.780    0.159         1.000
+Uganda                                               330435.0   0.885    0.672    0.213         1.000
+Malaysia                                             140326.0   0.854    0.635    0.219         1.000
+Canada                                               439046.0   0.626    0.325    0.300         0.998
+Mexico                                               204870.0   0.734    0.345    0.389         1.000
+Russian Federation                                   322114.0   0.988    0.542    0.446         1.000
+
+[persons only, no mismatch rows] n=22 corr incl=0.853 | corr LOO=0.556 | spearman LOO=0.616 | R2 LOO=0.31 | mean abs gap incl=0.099 LOO=0.144 | sd actual=0.233
+
+[first-instance-type levels only] n=22 corr incl=0.840 | corr LOO=0.556 | spearman LOO=0.588 | R2 LOO=0.31 | mean abs gap incl=0.090 LOO=0.136 | sd actual=0.234
+                                                          sub  actual  exp_loo  gap_loo
+country_of_asylum                                                                      
+South Africa                                         207566.0   0.072    0.484   -0.412
+France                                              1229874.0   0.309    0.445   -0.136
+Sweden                                               262210.0   0.572    0.698   -0.126
+Belgium                                              204235.0   0.525    0.624   -0.099
+United States of America                             737291.0   0.403    0.482   -0.079
+Spain                                                600184.0   0.478    0.555   -0.076
+Australia                                            198243.0   0.299    0.363   -0.064
+Germany                                             2402033.0   0.614    0.650   -0.036
+Egypt                                                121618.0   0.804    0.800    0.004
+Netherlands (Kingdom of the)                         161661.0   0.717    0.707    0.010
+Italy                                                738592.0   0.311    0.298    0.013
+Greece                                               318608.0   0.616    0.599    0.017
+Türkiye                                              157659.0   0.655    0.634    0.021
+United Kingdom of Great Britain and Northern Ir...   444474.0   0.512    0.487    0.026
+Austria                                              302762.0   0.675    0.646    0.029
+Switzerland                                          180712.0   0.716    0.635    0.081
+Uganda                                               327798.0   0.889    0.719    0.169
+Malaysia                                             131922.0   0.898    0.726    0.173
+Brazil                                               166112.0   0.939    0.720    0.219
+Canada                                               356085.0   0.713    0.360    0.353
+Mexico                                               204870.0   0.734    0.349    0.385
+Russian Federation                                   322114.0   0.988    0.519    0.469
+
+[>=20k threshold] n=49 corr incl=0.826 | corr LOO=0.648 | spearman LOO=0.647 | R2 LOO=0.42 | mean abs gap incl=0.140 LOO=0.173 | sd actual=0.286
+
+[government procedures only] n=21 corr incl=0.845 | corr LOO=0.534 | spearman LOO=0.521 | R2 LOO=0.28 | mean abs gap incl=0.113 LOO=0.157 | sd actual=0.250
+
+[2015-2024] n=23 corr incl=0.856 | corr LOO=0.565 | spearman LOO=0.626 | R2 LOO=0.32 | mean abs gap incl=0.107 LOO=0.154 | sd actual=0.251
+Japan                all: -0.317 | orig x yr: -0.356 | P,nomis: n/a | FI-type: n/a | G only: -0.290
+South Africa         all: -0.332 | orig x yr: -0.317 | P,nomis: -0.329 | FI-type: -0.412 | G only: -0.336
+Sweden               all: -0.209 | orig x yr: -0.190 | P,nomis: -0.208 | FI-type: -0.126 | G only: -0.202
+Canada               all: +0.299 | orig x yr: +0.300 | P,nomis: +0.308 | FI-type: +0.353 | G only: +0.301
+Mexico               all: +0.393 | orig x yr: +0.389 | P,nomis: +0.403 | FI-type: +0.385 | G only: +0.394
+Russian Federation   all: +0.510 | orig x yr: +0.446 | P,nomis: +0.507 | FI-type: +0.469 | G only: +0.510
+Brazil               all: +0.231 | orig x yr: +0.159 | P,nomis: +0.208 | FI-type: +0.219 | G only: +0.234
+Uganda               all: +0.214 | orig x yr: +0.213 | P,nomis: +0.213 | FI-type: +0.169 | G only: +0.222
+Belgium              all: -0.122 | orig x yr: -0.126 | P,nomis: -0.115 | FI-type: -0.099 | G only: -0.117
+France               all: -0.110 | orig x yr: -0.117 | P,nomis: -0.109 | FI-type: -0.136 | G only: -0.112
+
+[refugee-status-only rate (dec_other treated as not positive)] n=23 corr incl=0.721 | corr LOO=0.258 | spearman LOO=0.168 | R2 LOO=0.07 | mean abs gap incl=0.166 LOO=0.222 | sd actual=0.274
+                   actual  exp_loo  gap_loo
+country_of_asylum                          
+Spain               0.061    0.468   -0.407
+Japan               0.024    0.321   -0.296
+South Africa        0.111    0.386   -0.275
+Sweden              0.162    0.415   -0.253
+Uganda              0.885    0.565    0.320
+Canada              0.626    0.255    0.370
+Mexico              0.688    0.260    0.428
+Brazil              0.939    0.218    0.720
+Russia 2015+: by origin top3: {'Ukraine': {'dec_recognized': 122089, 'dec_other': 184535, 'dec_rejected': 1790}, 'Syrian Arab Rep.': {'dec_recognized': 2155, 'dec_other': 1754, 'dec_rejected': 786}, 'Afghanistan': {'dec_recognized': 2316, 'dec_other': 858, 'dec_rejected': 582}}
+Japan 2015+ totals: {'dec_recognized': 2611, 'dec_other': 3980, 'dec_rejected': 100048, 'dec_closed': 24640}
+South Africa 2015+ by year substantive: {2015: 78986, 2016: 42132, 2017: 28438, 2018: 8878, 2019: 23998, 2020: 15756, 2021: 5264, 2022: 1076, 2023: 23238, 2024: 13585, 2025: 6501}
+
+===== Single-nationality comparisons =====
+USA Afghans 2015+: sub 46155 pos 45599 rate 0.988 | 2022-24 sub: 45091 | levels: {'AR': 122, 'EO': 776, 'IN': 45257} | pc: {'C': 630, 'P': 45525}
+SWE Afghans: pooled 0.286 | by level: {'AR': (18176, np.float64(0.108)), 'FI': (43304, np.float64(0.401)), 'JR': (9556, np.float64(0.068)), 'RA': (4224, np.float64(0.357))} | by year FI: {2015: 0.75, 2016: 0.45, 2017: 0.36, 2018: 0.31, 2019: 0.38, 2020: 0.47, 2021: 0.61, 2022: 0.69, 2023: 0.71, 2024: 0.83, 2025: 0.85}
+USA dec levels all years: {'AR': 153040, 'EO': 1513556, 'IN': 1597408}
+DEU dec levels 2015+: {'FI': 956123, 'JR': 1175526, 'NA': 1945202, 'RA': 326565}
+same origin & same year, FI-type levels, asylum countries with >=500 decisions: n origin-years 223 | median range (max-min): 0.71 | median sd: 0.25
+                                         count   min   max   std
+country_of_origin                  year                         
+Afghanistan                        2016     19  0.06  1.00  0.31
+                                   2019     17  0.06  0.98  0.25
+                                   2023     22  0.41  1.00  0.17
+Iraq                               2016     18  0.13  1.00  0.31
+Syrian Arab Rep.                   2016     22  0.09  1.00  0.19
+Eritrea                            2016     12  0.29  1.00  0.24
+Venezuela (Bolivarian Republic of) 2019     10  0.07  1.00  0.33
+Türkiye                            2023     12  0.01  0.98  0.38

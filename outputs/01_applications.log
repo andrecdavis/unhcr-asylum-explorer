@@ -1,0 +1,444 @@
+Source: asylum_applications_1951_2025.csv
+Shape: (119139, 10)
+
+==========================================================================================
+1. DATA QUALITY
+==========================================================================================
+Dtypes as read (all text, keep_default_na=False):
+Year                     object
+Country of Asylum        object
+Country of Origin        object
+Country of Asylum ISO    object
+Country of Origin ISO    object
+Procedure Type           object
+Application type         object
+Decision level           object
+App_pc                   object
+Applied                  object
+
+Empty-string / whitespace-only cells per column:
+Year                     0
+Country of Asylum        0
+Country of Origin        0
+Country of Asylum ISO    0
+Country of Origin ISO    0
+Procedure Type           0
+Application type         0
+Decision level           0
+App_pc                   0
+Applied                  0
+
+Year non-numeric: 0
+Applied: non-numeric (non-empty) = 0
+Applied: missing = 0
+Applied: negative = 0
+Applied: zero = 0
+Applied: non-integer = 0
+Applied describe (numeric):
+count    119139.000000
+mean        323.234231
+std        3042.336658
+min           5.000000
+25%           6.000000
+50%          19.000000
+75%          88.000000
+max      404142.000000
+
+Null counts after typing:
+Year                     0
+Country of Asylum        0
+Country of Origin        0
+Country of Asylum ISO    0
+Country of Origin ISO    0
+Procedure Type           0
+Application type         0
+Decision level           0
+App_pc                   0
+Applied                  0
+
+==========================================================================================
+1b. YEAR COVERAGE
+==========================================================================================
+Year range: 2000 - 2025
+Distinct years: 26
+ Year  rows  applied  asylum_countries  origin_countries
+ 2000  2881  1092236               137               178
+ 2001  3221   917382               139               176
+ 2002  3271   947639               141               182
+ 2003  3534   839951               138               180
+ 2004  3501   680256               137               176
+ 2005  3410   672850               138               171
+ 2006  3637   608977               143               173
+ 2007  3599   642273               145               173
+ 2008  3734   863805               145               172
+ 2009  3854   937336               148               175
+ 2010  4276   837257               148               180
+ 2011  4335   865652               152               179
+ 2012  4501   923403               154               183
+ 2013  4987  1061822               154               185
+ 2014  5399  1633278               150               183
+ 2015  5590  2349022               152               186
+ 2016  5338  2128703               155               185
+ 2017  5470  1875359               153               189
+ 2018  5728  2091460               152               186
+ 2019  5763  2245518               154               188
+ 2020  4968  1269579               144               181
+ 2021  5291  1724859               143               186
+ 2022  6028  2904909               144               197
+ 2023  6180  3848894               148               197
+ 2024  6092  3421776               154               195
+ 2025  4551  1125607               126               184
+First year in file: 2000
+Min rows/yr: 2881 in 2000
+
+==========================================================================================
+1c. CODE COLUMN VALUES
+==========================================================================================
+
+Procedure Type: 3 distinct
+value   rows  share_rows  sum_applied
+    G 104522      0.8773     34277049
+    U  13837      0.1161      3894569
+    J    780      0.0065       338185
+
+Application type: 10 distinct
+value  rows  share_rows  sum_applied
+    N 69460      0.5830     29111732
+    V 18245      0.1531      4612937
+    A 17586      0.1476      2788668
+    R 10205      0.0857       946050
+   NR  2214      0.0186       589896
+    J   713      0.0060       301022
+   NA   358      0.0030        93482
+   RA   264      0.0022        59360
+   FA    48      0.0004         5751
+   SP    46      0.0004          905
+
+Decision level: 10 distinct
+value  rows  share_rows  sum_applied
+   FI 69228      0.5811     22474232
+   AR 18089      0.1518      3128736
+   RA 10478      0.0879      1112355
+   FA  9058      0.0760      2585902
+   IN  3426      0.0288      2685230
+   EO  3306      0.0277      2441395
+   JR  2511      0.0211       816365
+   NA  2187      0.0184      2647462
+   TA   532      0.0045       612748
+   SP   324      0.0027         5378
+
+App_pc: 2 distinct
+value   rows  share_rows  sum_applied
+    P 112240      0.9421     36158725
+    C   6899      0.0579      2351078
+
+==========================================================================================
+1d. DUPLICATES
+==========================================================================================
+Exact full-row duplicates: rows involved=0, extra copies=0
+Duplicates on Year+asylum ISO+origin ISO+all code columns: rows involved=0, extra copies=0
+  Applied in extra copies (full-row dup): 0
+
+==========================================================================================
+1e. ISO CODES AND NAMES
+==========================================================================================
+
+Country of Asylum ISO: distinct=186
+  not matching ^[A-Z]{3}$: 0 rows
+  in suspect set ['-', 'STA', 'UNK', 'XXA']: 0 rows
+  (none)
+
+Country of Origin ISO: distinct=215
+  not matching ^[A-Z]{3}$: 0 rows
+  in suspect set ['-', 'STA', 'UNK', 'XXA']: 2112 rows
+Country of Origin ISO
+UNK    1169
+XXA     943
+Leading/trailing whitespace in Country of Asylum: 20 rows; double spaces: 0
+Leading/trailing whitespace in Country of Origin: 1171 rows; double spaces: 0
+Leading/trailing whitespace in Country of Asylum ISO: 0 rows; double spaces: 0
+Leading/trailing whitespace in Country of Origin ISO: 0 rows; double spaces: 0
+Leading/trailing whitespace in Procedure Type: 0 rows; double spaces: 0
+Leading/trailing whitespace in Application type: 0 rows; double spaces: 0
+Leading/trailing whitespace in Decision level: 0 rows; double spaces: 0
+Leading/trailing whitespace in App_pc: 0 rows; double spaces: 0
+Distinct Country of Asylum: 186
+Distinct Country of Origin: 215
+Country of Asylum: ISO codes with >1 name = 0; names with >1 ISO = 0
+Country of Origin: ISO codes with >1 name = 0; names with >1 ISO = 0
+
+==========================================================================================
+2. DOUBLE COUNTING RISK
+==========================================================================================
+Total Applied (all rows): 38,509,803
+Year+asylum+origin groups: 85234; groups with >1 row: 27036
+Rows inside multi-row groups: 60941 (51.2% of rows)
+Applied inside multi-row groups: 25,973,183 (67.4% of total)
+
+Groups (Year+asylum+origin) with >1 distinct 'Application type': 21217
+
+Groups (Year+asylum+origin) with >1 distinct 'Decision level': 26403
+
+Groups (Year+asylum+origin) with >1 distinct 'App_pc': 4410
+
+Groups (Year+asylum+origin) with >1 distinct 'Procedure Type': 484
+
+Applied by category value (all rows):
+  Procedure Type:
+         G:     34,277,049  (89.0%)
+         U:      3,894,569  (10.1%)
+         J:        338,185  (0.9%)
+  Application type:
+         N:     29,111,732  (75.6%)
+         V:      4,612,937  (12.0%)
+         A:      2,788,668  (7.2%)
+         R:        946,050  (2.5%)
+        NR:        589,896  (1.5%)
+         J:        301,022  (0.8%)
+        NA:         93,482  (0.2%)
+        RA:         59,360  (0.2%)
+        FA:          5,751  (0.0%)
+        SP:            905  (0.0%)
+  Decision level:
+        FI:     22,474,232  (58.4%)
+        AR:      3,128,736  (8.1%)
+        IN:      2,685,230  (7.0%)
+        NA:      2,647,462  (6.9%)
+        FA:      2,585,902  (6.7%)
+        EO:      2,441,395  (6.3%)
+        RA:      1,112,355  (2.9%)
+        JR:        816,365  (2.1%)
+        TA:        612,748  (1.6%)
+        SP:          5,378  (0.0%)
+  App_pc:
+         P:     36,158,725  (93.9%)
+         C:      2,351,078  (6.1%)
+
+Groups containing BOTH App_pc=P and App_pc=C: 4410
+Applied in those groups: 3,447,219 (9.0% of total)
+
+Applied: Application type x App_pc
+App_pc                  C         P
+Application type                   
+A                  237594   2551074
+FA                      0      5751
+J                   17074    283948
+N                 1370041  27741691
+NA                    850     92632
+NR                   2229    587667
+R                   12158    933892
+RA                      0     59360
+SP                     30       875
+V                  711102   3901835
+
+==========================================================================================
+3. AGGREGATES
+==========================================================================================
+ Year  Applied
+ 2000  1092236
+ 2001   917382
+ 2002   947639
+ 2003   839951
+ 2004   680256
+ 2005   672850
+ 2006   608977
+ 2007   642273
+ 2008   863805
+ 2009   937336
+ 2010   837257
+ 2011   865652
+ 2012   923403
+ 2013  1061822
+ 2014  1633278
+ 2015  2349022
+ 2016  2128703
+ 2017  1875359
+ 2018  2091460
+ 2019  2245518
+ 2020  1269579
+ 2021  1724859
+ 2022  2904909
+ 2023  3848894
+ 2024  3421776
+ 2025  1125607
+
+--- all_time: total Applied = 38,509,803
+Top 20 origins:
+                   Country of Origin  applied
+                         Afghanistan  2652828
+                    Syrian Arab Rep.  2301753
+  Venezuela (Bolivarian Republic of)  2160658
+                                Iraq  1637411
+                               Sudan  1293686
+              Dem. Rep. of the Congo  1238522
+                             Unknown  1150240
+                             Somalia  1130751
+                            Colombia  1015519
+                             Eritrea   963648
+                             Ukraine   943003
+                             Türkiye   888797
+                            Pakistan   881835
+                             Nigeria   815165
+                               China   800132
+Serbia and Kosovo: S/RES/1244 (1999)   799738
+                  Russian Federation   782044
+              Iran (Islamic Rep. of)   737198
+                            Zimbabwe   703713
+                            Ethiopia   673700
+Top 20 asylum countries:
+                                   Country of Asylum  applied
+                            United States of America  5337362
+                                             Germany  4717962
+                                              France  3024800
+United Kingdom of Great Britain and Northern Ireland  1749607
+                                        South Africa  1545185
+                                               Italy  1235559
+                                              Canada  1218470
+                                               Egypt  1090541
+                                              Sweden  1061874
+                                               Spain   997674
+                                              Greece   896165
+                                             Türkiye   861561
+                                             Austria   745695
+                                             Belgium   724177
+                                              Mexico   692867
+                                  Russian Federation   653446
+                                         Switzerland   606600
+                                                Peru   602696
+                                               Kenya   577882
+                        Netherlands (Kingdom of the)   561132
+
+--- 2015_2019: total Applied = 10,690,062
+Top 20 origins:
+                   Country of Origin  applied
+                    Syrian Arab Rep.  1117848
+  Venezuela (Bolivarian Republic of)   946900
+                         Afghanistan   939269
+                                Iraq   701011
+              Dem. Rep. of the Congo   371385
+                             Nigeria   317737
+                             Ukraine   304005
+                            Pakistan   292716
+                             Eritrea   268528
+              Iran (Islamic Rep. of)   248000
+                         El Salvador   233936
+                             Albania   213105
+                             Somalia   205213
+                            Honduras   200133
+Serbia and Kosovo: S/RES/1244 (1999)   186118
+                               China   179724
+                           Guatemala   178450
+                            Ethiopia   161927
+                          Bangladesh   160267
+                               Sudan   155848
+Top 20 asylum countries:
+                                   Country of Asylum  applied
+                                             Germany  1929709
+                            United States of America  1182542
+                                              France   772111
+                                                Peru   491209
+                                             Türkiye   481941
+                                               Italy   415941
+                                              Sweden   364872
+                                              Greece   320670
+United Kingdom of Great Britain and Northern Ireland   252746
+                                        South Africa   244481
+                                               Spain   237016
+                                              Canada   228602
+                                              Brazil   221224
+                                             Hungary   211226
+                                  Russian Federation   208811
+                                              Uganda   191566
+                                           Australia   184475
+                                             Austria   178799
+                                               Egypt   135611
+                        Netherlands (Kingdom of the)   133758
+
+--- 2020_latest: total Applied = 14,295,624
+Top 20 origins:
+                 Country of Origin  applied
+Venezuela (Bolivarian Republic of)  1194470
+                             Sudan   905648
+                       Afghanistan   869346
+                  Syrian Arab Rep.   825910
+                          Colombia   566959
+                              Cuba   516004
+                         Nicaragua   502346
+                           Türkiye   460977
+                             Haiti   404081
+                           Somalia   393139
+                          Honduras   365336
+                             India   309024
+            Dem. Rep. of the Congo   296697
+                           Ukraine   285138
+                        Bangladesh   279230
+                           Eritrea   270476
+                          Pakistan   263233
+                              Iraq   242532
+                            Mexico   228834
+                           Nigeria   220024
+Top 20 asylum countries:
+                                   Country of Asylum  applied
+                            United States of America  3124579
+                                             Germany  1669498
+                                              France   977626
+                                               Egypt   842828
+                                               Spain   680717
+                                              Canada   582487
+                                              Mexico   556804
+                                               Italy   514586
+United Kingdom of Great Britain and Northern Ireland   463099
+                                              Greece   347575
+                                          Costa Rica   344267
+                                             Austria   257586
+                                              Brazil   242103
+                                               Kenya   231886
+                                             Belgium   199148
+                                           Australia   177432
+                                              Uganda   167244
+                        Netherlands (Kingdom of the)   162591
+                                  Russian Federation   134528
+                                             Türkiye   125129
+
+Top 20 corridors (all time):
+                 Country of Origin                                    Country of Asylum Country of Origin ISO Country of Asylum ISO  Applied
+                  Syrian Arab Rep.                                              Germany                   SYR                   DEU  1104527
+                             Sudan                                                Egypt                   SDN                   EGY   860433
+Venezuela (Bolivarian Republic of)                             United States of America                   VEN                   USA   642644
+                          Zimbabwe                                         South Africa                   ZWE                   ZAF   624746
+                           Ukraine                                   Russian Federation                   UKR                   RUS   587985
+Venezuela (Bolivarian Republic of)                                                 Peru                   VEN                   PER   587093
+                       Afghanistan                                              Germany                   AFG                   DEU   518648
+                            Mexico                             United States of America                   MEX                   USA   424012
+                              Iraq                                              Germany                   IRQ                   DEU   417594
+                           Unknown United Kingdom of Great Britain and Northern Ireland                   UNK                   GBR   407243
+                         Guatemala                             United States of America                   GTM                   USA   397067
+                       Afghanistan                                              Türkiye                   AFG                   TUR   389367
+                             China                             United States of America                   CHN                   USA   380412
+                           Myanmar                                             Malaysia                   MMR                   MYS   373739
+                         Nicaragua                                           Costa Rica                   NIC                   CRI   355241
+                           Türkiye                                              Germany                   TUR                   DEU   355203
+Venezuela (Bolivarian Republic of)                                                Spain                   VEN                   ESP   339115
+                       El Salvador                             United States of America                   SLV                   USA   337525
+                          Honduras                             United States of America                   HND                   USA   334232
+                          Colombia                             United States of America                   COL                   USA   333912
+
+Year-by-origin matrix (top 10 origins), head/tail:
+Country of Origin  Afghanistan  Syrian Arab Rep.  Venezuela (Bolivarian Republic of)   Iraq  Sudan  Dem. Rep. of the Congo  Unknown  Somalia  Colombia  Eritrea
+Year                                                                                                                                                           
+2000                    291283              6144                                 175  62298  21147                   33873    87026    19935     11277     2846
+2001                     66689              5187                                 360  60604  15740                   33368   105161    23902     26349     3199
+2002                     31778              4404                                 832  59811  19451                   40546    90604    21557     33848    32488
+Country of Origin  Afghanistan  Syrian Arab Rep.  Venezuela (Bolivarian Republic of)   Iraq   Sudan  Dem. Rep. of the Congo  Unknown  Somalia  Colombia  Eritrea
+Year                                                                                                                                                            
+2023                    192486            217676                              318085  47589  196604                   80171    15704   159194    213704    82234
+2024                    136850            181407                              273298  35016  446066                   54565    17859   103942    156681    63945
+2025                     66014             36818                               84799  14282  172448                   32047    19179    26458     24736    28633
+
+==========================================================================================
+4. FIGURES
+==========================================================================================
+02_top8_origins_stacked.png: top 8 = ['Afghanistan', 'Syrian Arab Rep.', 'Venezuela (Bolivarian Republic of)', 'Iraq', 'Sudan', 'Dem. Rep. of the Congo', 'Unknown', 'Somalia']
+03_top8_asylum_stacked.png: top 8 = ['United States of America', 'Germany', 'France', 'United Kingdom of Great Britain and Northern Ireland', 'South Africa', 'Italy', 'Canada', 'Egypt']
+
+Done.

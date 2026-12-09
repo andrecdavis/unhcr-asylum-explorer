@@ -1,0 +1,299 @@
+=== A. HEADLINE TOTALS ===
+apps rows 119139 total applied 38509803 years 2000 2025
+apps by year (tail):
+ year
+2020    1269579
+2021    1724859
+2022    2904909
+2023    3848894
+2024    3421776
+2025    1125607
+Name: applied, dtype: int64
+apps by application_type:
+ application_type
+N     29111732
+V      4612937
+A      2788668
+R       946050
+NR      589896
+J       301022
+NA       93482
+RA       59360
+FA        5751
+SP         905
+Name: applied, dtype: int64
+apps by decision_level:
+ decision_level
+FI    22474232
+AR     3128736
+IN     2685230
+NA     2647462
+FA     2585902
+EO     2441395
+RA     1112355
+JR      816365
+TA      612748
+SP        5378
+Name: applied, dtype: int64
+dec rows 112498 dec_total 33735552
+dec_level codes (NA is a code, not null):
+ dec_level
+FI    18425827
+AR     4015231
+NA     2725591
+FA     2527304
+IN     1597408
+EO     1513556
+JR     1430146
+RA      793942
+TA      611738
+BL       49186
+CA       35897
+SP        7838
+TP        1883
+TR           5
+Name: dec_total, dtype: int64
+conflict rows 2046 deaths 3957143 years 1989 2024
+top conflict country-years:
+        country iso3  year  deaths_best
+1512    Rwanda  RWA  1994       772463
+626   Ethiopia  ETH  2022       165025
+625   Ethiopia  ETH  2021       129516
+1933   Ukraine  UKR  2022        92615
+1753     Syria  SYR  2014        78689
+
+=== B. HOW MUCH DOES FILTERING CHANGE THE HEADLINES? ===
+      all_rows  new_only  new_persons  new_share
+year                                            
+2000   1092236     91596          NaN      0.084
+2001    917382    119955          NaN      0.131
+2002    947639    132639      74238.0      0.140
+2003    839951    109009      65677.0      0.130
+2004    680256     44970      17064.0      0.066
+2005    672850     39208      14972.0      0.058
+2006    608977    434261     406172.0      0.713
+2007    642273    491612     458268.0      0.765
+2008    863805    754232     714500.0      0.873
+2009    937336    761936     735538.0      0.813
+2010    837257    658968     629531.0      0.787
+2011    865652    699177     656266.0      0.808
+2012    923403    695018     651966.0      0.753
+2013   1061822    828361     769432.0      0.780
+2014   1633278   1444704    1379932.0      0.885
+2015   2349022   2116267    2024313.0      0.901
+2016   2128703   1951217    1826978.0      0.917
+2017   1875359   1641683    1499626.0      0.875
+2018   2091460   1680833    1584142.0      0.804
+2019   2245518   1959292    1865870.0      0.873
+2020   1269579   1069861     981324.0      0.843
+2021   1724859   1390470    1390470.0      0.806
+2022   2904909   2554716    2554022.0      0.879
+2023   3848894   3537780    3537423.0      0.919
+2024   3421776   3031007    3031007.0      0.886
+2025   1125607    872960     872960.0      0.776
+top 8 origins (all rows): {'Afghanistan': 2652828, 'Syrian Arab Rep.': 2301753, 'Venezuela (Bolivarian Republic of)': 2160658, 'Iraq': 1637411, 'Sudan': 1293686, 'Dem. Rep. of the Congo': 1238522, 'Unknown': 1150240, 'Somalia': 1130751}
+top 8 asylum (all rows): {'United States of America': 5337362, 'Germany': 4717962, 'France': 3024800, 'United Kingdom of Great Britain and Northern Ireland': 1749607, 'South Africa': 1545185, 'Italy': 1235559, 'Canada': 1218470, 'Egypt': 1090541}
+top 8 origins (new only): {'Venezuela (Bolivarian Republic of)': 2112197, 'Syrian Arab Rep.': 2056827, 'Afghanistan': 1892326, 'Iraq': 1170633, 'Sudan': 1119695, 'Somalia': 881612, 'Dem. Rep. of the Congo': 865548, 'Ukraine': 862464}
+top 8 asylum (new only): {'United States of America': 5052267, 'Germany': 3266108, 'France': 1570335, 'South Africa': 1201280, 'Italy': 1118756, 'Egypt': 987190, 'Spain': 957297, 'Canada': 928730}
+
+Decision rates, pooled vs by level:
+     substantive  recog_rate  protect_rate  naive_recog_over_total  closed_share
+ALL   23249352.0       0.329         0.465                   0.227         0.310
+AR     2644808.0       0.161         0.201                   0.106         0.338
+EO      712748.0       0.376         0.379                   0.177         0.529
+FA     1545197.0       0.480         0.588                   0.293         0.389
+FI    13495683.0       0.351         0.487                   0.257         0.267
+IN      794770.0       0.454         0.454                   0.226         0.502
+JR      770510.0       0.129         0.252                   0.070         0.461
+NA     2307851.0       0.331         0.508                   0.280         0.153
+RA      315137.0       0.376         0.540                   0.149         0.603
+TA      575531.0       0.228         0.994                   0.215         0.059
+
+First-instance only, 2015+: protection rate by asylum country (top 15 by volume)
+                                                    substantive  recog_rate  protect_rate  naive_recog_over_total  closed_share
+country_of_asylum                                                                                                              
+France                                                1229874.0       0.202         0.309                   0.199         0.011
+Germany                                                762348.0       0.212         0.599                   0.169         0.203
+Italy                                                  738592.0       0.086         0.311                   0.082         0.041
+Spain                                                  600184.0       0.061         0.478                   0.059         0.034
+United Kingdom of Great Britain and Northern Ir...     444474.0       0.456         0.512                   0.375         0.179
+Canada                                                 356085.0       0.713         0.713                   0.614         0.139
+Greece                                                 318608.0       0.549         0.616                   0.334         0.393
+Sweden                                                 262210.0       0.226         0.572                   0.179         0.208
+Mexico                                                 204870.0       0.688         0.734                   0.339         0.507
+Belgium                                                204235.0       0.460         0.525                   0.438         0.049
+Uganda                                                 204233.0       0.890         0.890                   0.758         0.148
+Australia                                              182954.0       0.305         0.305                   0.262         0.143
+South Africa                                           182157.0       0.076         0.076                   0.031         0.595
+Switzerland                                            180712.0       0.369         0.716                   0.259         0.298
+Netherlands (Kingdom of the)                           161661.0       0.681         0.717                   0.549         0.194
+
+Afghans, 2015+, protection rate by asylum country: pooled vs first-instance
+pooled 
+                           substantive  protect_rate  closed_share
+country_of_asylum                                                
+Germany                      421867.0         0.671         0.239
+France                       138823.0         0.673         0.014
+Greece                        76700.0         0.820         0.295
+Sweden                        75260.0         0.286         0.144
+Austria                       57765.0         0.829         0.406
+United States of America      46155.0         0.988         0.056
+Türkiye                       44079.0         0.582         0.780
+Belgium                       43820.0         0.421         0.094
+FI 
+                                                     substantive  protect_rate  closed_share
+country_of_asylum                                                                          
+Germany                                                116674.0         0.888         0.214
+France                                                 111474.0         0.698         0.007
+Greece                                                  69914.0         0.861         0.293
+Türkiye                                                 43827.0         0.580         0.780
+Sweden                                                  43304.0         0.401         0.157
+Switzerland                                             38938.0         0.945         0.195
+United Kingdom of Great Britain and Northern Ir...      35423.0         0.677         0.109
+Belgium                                                 34555.0         0.502         0.027
+
+Afghans in USA by year (FI+pooled all levels):
+      dec_recognized  dec_other  dec_rejected  dec_closed
+year                                                     
+2017             130          0            50          47
+2018              99          0            44          36
+2019             103          0            53          24
+2020              52          0            31          28
+2021             174          0            38          73
+2022            7426          0            55         230
+2023           23499          0           110        1059
+2024           13852          0           149        1128
+
+Origin-mix effect on asylum-country protection rates (2015+, all levels, leave-one-country-out):
+                                                        sub  actual  expected_from_origin_mix    gap
+country_of_asylum                                                                                   
+South Africa                                         247852   0.111                     0.443 -0.332
+Japan                                                106639   0.062                     0.378 -0.317
+Sweden                                               432348   0.387                     0.595 -0.209
+Belgium                                              247383   0.449                     0.571 -0.122
+France                                              1683643   0.294                     0.404 -0.110
+Australia                                            269525   0.256                     0.335 -0.078
+Spain                                                600184   0.478                     0.534 -0.056
+Germany                                             3073207   0.554                     0.598 -0.043
+United States of America                             790621   0.425                     0.448 -0.023
+Greece                                               424187   0.504                     0.520 -0.015
+Egypt                                                134830   0.757                     0.761 -0.005
+Netherlands (Kingdom of the)                         177511   0.684                     0.659  0.024
+Italy                                                738572   0.311                     0.285  0.026
+United Kingdom of Great Britain and Northern Ir...   526484   0.497                     0.451  0.046
+Austria                                              302762   0.675                     0.611  0.064
+Türkiye                                              159167   0.655                     0.578  0.077
+Switzerland                                          180712   0.716                     0.605  0.111
+Malaysia                                             140326   0.854                     0.661  0.193
+Uganda                                               330435   0.885                     0.671  0.214
+Brazil                                               166112   0.939                     0.708  0.231
+Canada                                               439016   0.626                     0.327  0.299
+Mexico                                               204811   0.734                     0.341  0.393
+Russian Federation                                   322114   0.988                     0.479  0.510
+corr(actual, expected) across these countries: 0.587
+
+=== C. CONFLICT vs NEW APPLICATIONS (origin-year, 2006-2024; type N only comparable from 2006) ===
+origins: 209 | origins with any GED deaths 2000-24: 100
+share of new apps from origin-years with 0 deaths that year: 0.235
+share from origin-years with <25 deaths: 0.348
+share from origin-years with >=1000 deaths: 0.371
+share from origins with <1000 deaths over whole period: 0.392
+top 20 origins (new apps) with total GED deaths 2000-24:
+          apps    deaths
+iso3                   
+SYR   2028078  413303.0
+VEN   2025331     655.0
+AFG   1850113  241020.0
+IRQ   1159330   79695.0
+SDN    945673   40856.0
+SOM    850097   41258.0
+UKR    838669  245068.0
+COD    838212   53241.0
+ERI    775595      29.0
+COL    732426    6818.0
+ZWE    628233     269.0
+PAK    601095   44735.0
+HND    571112     339.0
+NIC    570548       0.0
+CUB    558029       0.0
+NGA    552428   58588.0
+HTI    509202    2370.0
+CHN    488058     288.0
+ETH    486617  330517.0
+IRN    486130    2228.0
+
+Spearman levels (pooled country-years): 0.587
+Within-country (two-way demeaned) corr log apps vs log deaths same year: 0.138 | vs deaths lag1: 0.148
+Corr of year-on-year changes: dlog apps vs dlog deaths same year: 0.066
+  ... vs dlog deaths previous year: 0.034
+
+Out-of-time test: train 2008-2019 (n=2508), test 2020-2024 (n=1045); target log1p(new apps)
+  coefs AR: app lags 1-2: [0.188 0.763 0.222]
+  coefs conflict only: deaths t, t-1, t-2: [4.454 0.335 0.199 0.252]
+  coefs AR + lagged deaths (t-1,t-2) [forecastable]: [ 0.21   0.75   0.225  0.052 -0.03 ]
+  coefs AR + same-year deaths [not a forecast]: [ 0.221  0.753  0.217  0.084 -0.048]
+                                             MAE_log  RMSE_log  R2_log  MAE_persons
+model                                                                              
+random walk (apps_t-1)                         0.669     1.032   0.904     5373.934
+AR: app lags 1-2                               0.691     1.000   0.910     5320.417
+conflict only: deaths t, t-1, t-2              2.275     2.789   0.301    11872.881
+AR + lagged deaths (t-1,t-2) [forecastable]    0.691     0.996   0.911     5292.740
+AR + same-year deaths [not a forecast]         0.692     0.998   0.911     5286.095
+
+Sensitivity: within corr excluding SYR, UKR, AFG, ETH, RWA:
+ same-year: 0.109
+Conflict onsets: origin-years where deaths go from <100 to >=1000 (n, median app ratio t/t-1, t+1/t-1):
+10 1.53 2.25
+iso3  year  deaths_best  a_prev   apps   a_next
+ AZE  2020       7636.0  3215.0   1372    959.0
+ CIV  2011       1256.0  2632.0  32678   5485.0
+ CMR  2014       1047.0  3948.0   4365   6228.0
+ ISR  2014       2411.0   142.0    227    202.0
+ ISR  2023      27434.0   240.0    791    880.0
+ LBY  2011       3914.0  1147.0   4295   2079.0
+ LBY  2014       1455.0  2561.0   3730   6171.0
+ SYR  2011       4347.0  7659.0   9726  30253.0
+ TUR  2015       1061.0  6632.0   6314  17097.0
+ UKR  2014       4946.0  1420.0 288594 175702.0
+baseline median ratio t/t-1 over all origin-years: 1.05
+
+=== D. STOCKS vs FLOWS / 2025 ===
+      refugees  asylum-seekers      idps
+year                                    
+2020  20661846         4184926  48557439
+2021  21327285         4616135  51322623
+2022  29429078         5442312  57321197
+2023  31637408         6858500  63251367
+2024  30958200         8352712  68131711
+2025  30490994         8414659  63852580
+Ukraine refugees stock by year vs Ukrainian new asylum applications:
+      refugee_stock  new_asylum_apps
+year                                
+2012          25248           1538.0
+2013           5154           1420.0
+2014         237617         288594.0
+2015         321399         175702.0
+2016         239062          45412.0
+2017         139581          31847.0
+2018          93248          18886.0
+2019          59844          16922.0
+2020          35156          11153.0
+2021          27562          10180.0
+2022        5684177         150695.0
+2023        5960362          34246.0
+2024        5120036          42961.0
+2025        5300261          21135.0
+2025 reporting: asylum countries in apps by year: {2022: 144, 2023: 148, 2024: 154, 2025: 126}
+2025/2024 ratio for top-10 2024 asylum countries:
+ country_of_asylum
+United States of America                                 NaN
+Egypt                                                   0.37
+Germany                                                 0.45
+France                                                  0.50
+Canada                                                  0.35
+Spain                                                   0.46
+Italy                                                   0.40
+United Kingdom of Great Britain and Northern Ireland    0.59
+Kenya                                                   0.20
+Greece                                                  0.39
+Name: applied, dtype: float64

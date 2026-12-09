@@ -1,0 +1,6 @@
+model,MAE_log,RMSE_log,R2_log,MAE_persons
+random walk (apps_t-1),0.669,1.032,0.904,5373.934
+AR: app lags 1-2,0.691,1.0,0.91,5320.417
+"conflict only: deaths t, t-1, t-2",2.275,2.789,0.301,11872.881
+"AR + lagged deaths (t-1,t-2) [forecastable]",0.691,0.996,0.911,5292.74
+AR + same-year deaths [not a forecast],0.692,0.998,0.911,5286.095

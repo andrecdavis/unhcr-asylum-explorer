@@ -1,0 +1,51 @@
+Year,Country of Asylum,Country of Origin,Country of Asylum ISO,Country of Origin ISO,Procedure Type,Dec level,Dec pc,dec recognized,dec other,dec rejected,dec closed,dec total,diff
+2008,Belgium,Unknown ,BEL,UNK,G,AR,P,0,0,0,0,6091,6091
+2019,Japan,Unknown ,JPN,UNK,G,AR,P,0,0,574,2269,8291,5448
+2019,Japan,Unknown ,JPN,UNK,G,FI,P,22,16,1499,321,7131,5273
+2019,Japan,Philippines,JPN,PHL,G,AR,P,0,0,2076,0,0,-2076
+2012,Israel,Unknown ,ISR,UNK,G,FI,P,0,0,0,0,1896,1896
+2019,Japan,Nepal,JPN,NPL,G,AR,P,0,0,1606,0,0,-1606
+2012,Switzerland,Serbia and Kosovo: S/RES/1244 (1999),CHE,SRB,G,AR,P,0,0,0,0,1577,1577
+2020,Canada,Unknown ,CAN,UNK,G,FI,P,2444,0,907,1064,3026,-1389
+2019,Japan,Nepal,JPN,NPL,G,FI,P,0,0,761,536,0,-1297
+2020,Canada,Unknown ,CAN,UNK,G,AR,P,370,0,657,656,632,-1051
+2019,Japan,Philippines,JPN,PHL,G,FI,P,0,0,846,181,0,-1027
+2011,Belgium,Unknown ,BEL,UNK,G,AR,C,347,52,9840,0,11155,916
+2012,Switzerland,Sri Lanka,CHE,LKA,G,AR,P,0,0,0,0,850,850
+2019,Japan,Türkiye,JPN,TUR,G,FI,P,0,12,424,182,0,-618
+2019,Japan,Indonesia,JPN,IDN,G,AR,P,0,0,596,0,0,-596
+2012,Switzerland,Eritrea,CHE,ERI,G,AR,P,0,0,0,0,558,558
+2000,Malawi,Rwanda,MWI,RWA,G,FI,P,0,0,0,0,480,480
+2001,Ireland,Unknown ,IRL,UNK,G,AR,P,0,0,2008,986,3472,478
+2009,Japan,Myanmar,JPN,MMR,G,FI,P,15,460,1092,16,1123,-460
+2003,Poland,Russian Federation,POL,RUS,G,AR,P,24,0,379,36,0,-439
+2019,Japan,Türkiye,JPN,TUR,G,AR,P,0,0,435,0,0,-435
+2012,Switzerland,North Macedonia,CHE,MKD,G,AR,P,0,0,0,0,429,429
+2019,Japan,Sri Lanka,JPN,LKA,G,AR,P,0,0,403,0,0,-403
+2012,Switzerland,Türkiye,CHE,TUR,G,AR,P,0,0,0,0,322,322
+2012,Switzerland,Afghanistan,CHE,AFG,G,AR,P,0,0,0,0,319,319
+2008,Japan,Myanmar,JPN,MMR,G,FI,P,38,312,491,24,553,-312
+2012,Belgium,Unknown ,BEL,UNK,G,JR,C,0,0,9425,609,10339,305
+2012,Switzerland,Syrian Arab Rep.,CHE,SYR,G,AR,P,0,0,0,0,293,293
+2000,Malawi,Dem. Rep. of the Congo,MWI,COD,G,FI,P,0,0,0,0,267,267
+2012,Switzerland,Nigeria,CHE,NGA,G,AR,P,0,0,0,0,266,266
+2019,Japan,Myanmar,JPN,MMR,G,FI,P,0,0,129,130,0,-259
+2012,Switzerland,Bosnia and Herzegovina,CHE,BIH,G,AR,P,0,0,0,0,254,254
+2019,Japan,India,JPN,IND,G,FI,P,0,0,126,126,0,-252
+2012,Switzerland,Iraq,CHE,IRQ,G,AR,P,0,0,0,0,235,235
+2001,United Kingdom of Great Britain and Northern Ireland,Serbia and Kosovo: S/RES/1244 (1999),GBR,SRB,G,FI,C,365,2045,7325,2005,11965,225
+2012,Switzerland,Unknown ,CHE,UNK,G,AR,P,0,0,0,0,208,208
+2020,Canada,Nigeria,CAN,NGA,G,AR,P,616,0,1954,109,2884,205
+2008,Uganda,Rwanda,UGA,RWA,G,FI,P,194,0,373,1402,1775,-194
+2002,Malta,Unknown ,MLT,UNK,G,AR,C,0,0,0,0,185,185
+2002,Zambia,Burundi,ZMB,BDI,G,FI,P,18,0,10,182,26,-184
+2012,Switzerland,Russian Federation,CHE,RUS,G,AR,P,0,0,0,0,177,177
+2012,Switzerland,Iran (Islamic Rep. of),CHE,IRN,G,AR,P,0,0,0,0,158,158
+2012,Switzerland,Dem. Rep. of the Congo,CHE,COD,G,AR,P,0,0,0,0,158,158
+2019,Japan,Cambodia,JPN,KHM,G,FI,P,0,0,0,156,0,-156
+2000,Malawi,Burundi,MWI,BDI,G,FI,P,0,0,0,0,153,153
+2019,Japan,Pakistan,JPN,PAK,G,FI,P,0,0,0,141,0,-141
+2020,Portugal,Gambia,PRT,GMB,G,FI,P,0,0,11,146,19,-138
+2011,Japan,Myanmar,JPN,MMR,G,FI,P,5,136,583,15,604,-135
+2012,Switzerland,Somalia,CHE,SOM,G,AR,P,0,0,0,0,135,135
+2012,Switzerland,Ethiopia,CHE,ETH,G,AR,P,0,0,0,0,130,130

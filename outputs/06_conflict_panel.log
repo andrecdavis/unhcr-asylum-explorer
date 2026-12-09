@@ -1,0 +1,195 @@
+GED rows 385918 best sum 3957143 years 1989 2024
+con: rows 2046 deaths 3957143 iso3 blank: 0 dup iso-year: 0
+GED countries: 124 | mapped in con: 124
+                        country  country_id iso3
+                    Afghanistan         700  AFG
+                        Albania         339  ALB
+                        Algeria         615  DZA
+                         Angola         540  AGO
+                      Argentina         160  ARG
+                        Armenia         371  ARM
+                      Australia         900  AUS
+                        Austria         305  AUT
+                     Azerbaijan         373  AZE
+                        Bahrain         692  BHR
+                     Bangladesh         771  BGD
+                        Belgium         211  BEL
+                          Benin         434  BEN
+                         Bhutan         760  BTN
+                        Bolivia         145  BOL
+             Bosnia-Herzegovina         346  BIH
+                       Botswana         571  BWA
+                         Brazil         140  BRA
+                   Burkina Faso         439  BFA
+                        Burundi         516  BDI
+           Cambodia (Kampuchea)         811  KHM
+                       Cameroon         471  CMR
+                         Canada          20  CAN
+       Central African Republic         482  CAF
+                           Chad         483  TCD
+                          China         710  CHN
+                       Colombia         100  COL
+                        Comoros         581  COM
+                          Congo         484  COG
+                        Croatia         344  HRV
+               DR Congo (Zaire)         490  COD
+                       Djibouti         522  DJI
+                        Ecuador         130  ECU
+                          Egypt         651  EGY
+                    El Salvador          92  SLV
+                        Eritrea         531  ERI
+                       Ethiopia         530  ETH
+                         France         220  FRA
+                         Gambia         420  GMB
+                        Georgia         372  GEO
+                        Germany         260  DEU
+                          Ghana         452  GHA
+                      Guatemala          90  GTM
+                         Guinea         438  GIN
+                  Guinea-Bissau         404  GNB
+                         Guyana         110  GUY
+                          Haiti          41  HTI
+                       Honduras          91  HND
+                          India         750  IND
+                      Indonesia         850  IDN
+                           Iran         630  IRN
+                           Iraq         645  IRQ
+                         Israel         666  ISR
+                          Italy         325  ITA
+                    Ivory Coast         437  CIV
+                        Jamaica          51  JAM
+                         Jordan         663  JOR
+                          Kenya         501  KEN
+Kingdom of eSwatini (Swaziland)         572  SWZ
+                         Kuwait         690  KWT
+                     Kyrgyzstan         703  KGZ
+                           Laos         812  LAO
+                        Lebanon         660  LBN
+                        Lesotho         570  LSO
+                        Liberia         450  LBR
+                          Libya         620  LBY
+          Madagascar (Malagasy)         580  MDG
+                       Malaysia         820  MYS
+                           Mali         432  MLI
+                          Malta         338  MLT
+                     Mauritania         435  MRT
+                         Mexico          70  MEX
+                        Moldova         359  MDA
+                        Morocco         600  MAR
+                     Mozambique         541  MOZ
+                Myanmar (Burma)         775  MMR
+                        Namibia         565  NAM
+                          Nepal         790  NPL
+                    Netherlands         210  NLD
+                      Nicaragua          93  NIC
+                          Niger         436  NER
+                        Nigeria         475  NGA
+                North Macedonia         343  MKD
+                       Pakistan         770  PAK
+                         Panama          95  PAN
+               Papua New Guinea         910  PNG
+                       Paraguay         150  PRY
+                           Peru         135  PER
+                    Philippines         840  PHL
+                         Poland         290  POL
+                          Qatar         694  QAT
+                        Romania         360  ROU
+          Russia (Soviet Union)         365  RUS
+                         Rwanda         517  RWA
+                   Saudi Arabia         670  SAU
+                        Senegal         433  SEN
+            Serbia (Yugoslavia)         345  SRB
+                   Sierra Leone         451  SLE
+                Solomon Islands         940  SLB
+                        Somalia         520  SOM
+                   South Africa         560  ZAF
+                    South Sudan         626  SSD
+                          Spain         230  ESP
+                      Sri Lanka         780  LKA
+                          Sudan         625  SDN
+                         Sweden         380  SWE
+                          Syria         652  SYR
+                     Tajikistan         702  TJK
+                       Tanzania         510  TZA
+                       Thailand         800  THA
+                           Togo         461  TGO
+            Trinidad and Tobago          52  TTO
+                        Tunisia         616  TUN
+                         Turkey         640  TUR
+                         Uganda         500  UGA
+                        Ukraine         369  UKR
+           United Arab Emirates         696  ARE
+                 United Kingdom         200  GBR
+       United States of America           2  USA
+                     Uzbekistan         704  UZB
+                      Venezuela         101  VEN
+            Yemen (North Yemen)         678  YEM
+                         Zambia         551  ZMB
+            Zimbabwe (Rhodesia)         552  ZWE
+
+con iso3 not present among UNHCR origin ISO codes:
+ Empty DataFrame
+Columns: [country, country_id, iso3]
+Index: []
+
+UNHCR origin names for key codes:
+SYR -> Syrian Arab Rep. | in con: True | con deaths 2006-24: 413303
+COD -> Dem. Rep. of the Congo | in con: True | con deaths 2006-24: 53241
+MMR -> Myanmar | in con: True | con deaths 2006-24: 18766
+YEM -> Yemen | in con: True | con deaths 2006-24: 66234
+SSD -> South Sudan | in con: True | con deaths 2006-24: 15246
+SDN -> Sudan | in con: True | con deaths 2006-24: 40856
+PSE -> State of Palestine | in con: False | con deaths 2006-24: 0
+ISR -> Israel | in con: True | con deaths 2006-24: 54943
+SRB -> Serbia and Kosovo: S/RES/1244 (1999) | in con: True | con deaths 2006-24: 0
+XKX -> None | in con: False | con deaths 2006-24: 0
+RUS -> Russian Federation | in con: True | con deaths 2006-24: 11899
+COG -> Congo | in con: True | con deaths 2006-24: 102
+CIV -> Cote d'Ivoire | in con: True | con deaths 2006-24: 1432
+BIH -> Bosnia and Herzegovina | in con: True | con deaths 2006-24: 0
+TUR -> Türkiye | in con: True | con deaths 2006-24: 7348
+IRN -> Iran (Islamic Rep. of) | in con: True | con deaths 2006-24: 2228
+LAO -> Lao People's Dem. Rep. | in con: True | con deaths 2006-24: 73
+TZA -> United Rep. of Tanzania | in con: True | con deaths 2006-24: 104
+KOR -> Rep. of Korea | in con: False | con deaths 2006-24: 0
+PRK -> Dem. People's Rep. of Korea | in con: False | con deaths 2006-24: 0
+MKD -> North Macedonia | in con: True | con deaths 2006-24: 0
+SWZ -> Eswatini | in con: True | con deaths 2006-24: 56
+CPV -> Cabo Verde | in con: False | con deaths 2006-24: 0
+TLS -> Timor-Leste | in con: False | con deaths 2006-24: 0
+VNM -> Viet Nam | in con: False | con deaths 2006-24: 0
+MDA -> Rep. of Moldova | in con: True | con deaths 2006-24: 0
+BOL -> Bolivia (Plurinational State of) | in con: True | con deaths 2006-24: 2
+VEN -> Venezuela (Bolivarian Republic of) | in con: True | con deaths 2006-24: 655
+CZE -> Czechia | in con: False | con deaths 2006-24: 0
+GBR -> United Kingdom of Great Britain and Northern Ireland | in con: True | con deaths 2006-24: 7
+USA -> United States of America | in con: True | con deaths 2006-24: 30
+UNK -> Unknown | in con: False | con deaths 2006-24: 0
+XXA -> Stateless | in con: False | con deaths 2006-24: 0
+STA -> None | in con: False | con deaths 2006-24: 0
+TIB -> Tibetan | in con: False | con deaths 2006-24: 0
+
+UNHCR origin codes w/ nonstandard look: ['TIB', 'UNK', 'XXA']
+
+merge indicator: {'both': 2046, 'left_only': 0, 'right_only': 0} max abs diff: 0
+
+extended panel rows 2046
+      deaths     civ  events  d_state  d_nonstate  d_onesided
+iso3                                                         
+BRA    19312     980    8153        0       18683         629
+COL     6818    2802    3265     3659         475        2684
+ERI       29       0       6       29           0           0
+GTM      163      71      40        0          88          75
+HND      339      20      82        0         315          24
+HTI     2370    1691     306      193         422        1755
+MEX   140244    1421   21450        0      139257         987
+SLV      107      19      77        0           0         107
+SYR   413303  123273   87858   343435       52731       17137
+VEN      655     604     730        3          41         611
+     iso3  year  deaths   high    civ  events  d_state  d_nonstate  d_onesided
+1714  SYR  2011    4347   4974   3371     954     1206          30        3111
+1715  SYR  2012   53699  59441  23290   11825    50485         110        3104
+1716  SYR  2013   76500  81693  23660   18649    72013        1227        3260
+1717  SYR  2014   78689  82835  18066   16696    66071       10413        2205
+1718  SYR  2015   59609  62017  15551   11382    51098        6509        2002
+1719  SYR  2016   53891  56218  14293    9472    44939        7939        1013

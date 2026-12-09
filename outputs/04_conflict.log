@@ -1,0 +1,209 @@
+
+================================================================================
+(a) GED profile
+================================================================================
+rows: 385918 | columns loaded: ['id', 'year', 'type_of_violence', 'country', 'country_id', 'region', 'deaths_civilians', 'best', 'high', 'low']
+year range: 1989 - 2024
+negative best values: 0 | missing best: 0
+distinct countries: 124 | distinct country_id: 124
+
+Totals by type_of_violence:
+ type_of_violence  events  deaths_best       label
+                1  271331      2373140 state-based
+                2   54982       390988   non-state
+                3   59605      1193015   one-sided
+
+Events and deaths per year:
+ year  n_events  deaths_best  deaths_high  deaths_low  deaths_civilians  n_events_type1  n_events_type2  n_events_type3  deaths_best_type1  deaths_best_type2  deaths_best_type3
+ 1989      2624        67711       108463       60991              9914            1744             314             566              55294               4225               8192
+ 1990      3202        95744       120398       91409             11461            1657             620             925              80393               5287              10064
+ 1991      2870        84397       111747       81481             14387            1671             534             665              70440               3999               9958
+ 1992      7333        76109       110545       71697             24155            5653             923             757              53644              10553              11912
+ 1993      6828        74221       134313       69616             19284            4874             810            1144              45153              14825              14243
+ 1994      7569       824156      1703382      396456            783011            4354             420            2795              38746               5416             779994
+ 1995      4697        62841        90608       59305             28077            3708             239             750              37007               4537              21297
+ 1996      3294        88000       113891       75826             56081            2234             223             837              29071               4357              54572
+ 1997      3007        66474       123226       62380             22867            2030             212             765              40492               4449              21533
+ 1998      3787        61643        86724       56026             20306            2523             220            1044              40420               3673              17550
+ 1999      4412       101106       139025       98493             17142            2672             265            1475              81210               6190              13706
+ 2000      5725        94335       114703       91165             10199            3577             319            1829              78821               6840               8674
+ 2001      4363        38332        60444       35737             10689            2385             273            1705              23795               5335               9202
+ 2002      7467        42050        56660       39195             15586            4921             395            2151              21289               6638              14123
+ 2003      6423        40957        77446       39685             14622            3461             313            2649              23360               3804              13793
+ 2004      7533        36825        72007       35056             13745            4555             311            2667              19893               4359              12573
+ 2005      6125        21041        26139       20256              6710            3677             205            2243              12533               2381               6127
+ 2006      5604        28354        39240       26941              6646            3822             292            1490              20373               3277               4704
+ 2007      6927        29113        37142       27359              6318            3815            1686            1426              19469               4406               5238
+ 2008      6715        39991        50344       38897              7102            4803             685            1227              28922               6354               4715
+ 2009      7146        50611        61142       46831             15240            4858             844            1444              34791               9603               6217
+ 2010      7885        34140        43372       32727              5832            4576            2338             971              21323               8941               3876
+ 2011      7715        41251        52455       39701              9417            5357             658            1700              25289               8985               6977
+ 2012     18540        90759       104547       87511             28660           16318             646            1576              74287               9766               6706
+ 2013     24521       115131       133994      109059             33009           22110             860            1551              93701               9602              11828
+ 2014     25940       151630       172834      144737             35368           21406            2648            1886             116224              19879              15527
+ 2015     19875       131906       150429      125905             29840           16145            1823            1907             104738              16094              11074
+ 2016     17374       116539       135972      110827             26525           13471            2279            1624              90929              17414               8196
+ 2017     16304       113445       129247      108890             29276           11075            3557            1672              72436              31457               9552
+ 2018     13510        89223       103623       83547             14499            8881            3105            1524              55394              28407               5422
+ 2019     13841        78295        92016       72482             11834            9294            2875            1672              52880              19465               5950
+ 2020     13432       104194       125457       87048             14302            7828            3617            1987              73498              21317               9379
+ 2021     17254       234846       265867      218216             17009            9767            5094            2393             200197              22244              12405
+ 2022     20774       309636       411812      273771             34799           13421            4300            3053             277232              20056              12348
+ 2023     26486       161237       249399      135504             35235           17726            6027            2733             131275              18921              11041
+ 2024     28816       160900       225311      140031             34948           20962            5052            2802             128621              17932              14347
+
+Yearly deaths_best: median=81,346, Q1=41,850, Q3=113,866, Tukey upper fence=221,891
+Outlier years (above upper fence): [1994, 2021, 2022]
+  1994: total deaths_best=824,156; top drivers: Rwanda 772,463; Afghanistan 9,056; Bosnia-Herzegovina 7,312 (top share 93.7%)
+  2021: total deaths_best=234,846; top drivers: Ethiopia 129,516; Afghanistan 36,386; Yemen (North Yemen) 23,463 (top share 55.1%)
+  2022: total deaths_best=309,636; top drivers: Ethiopia 165,025; Ukraine 92,615; Mexico 12,555 (top share 53.3%)
+  2023: total deaths_best=161,237; top drivers: Ukraine 75,393; Israel 27,434; Mexico 10,899 (top share 46.8%)
+  2024: total deaths_best=160,900; top drivers: Ukraine 68,116; Israel 21,476; Mexico 11,022 (top share 42.3%)
+
+================================================================================
+(c) gnwo_to_iso_codes.csv verification
+================================================================================
+shape: (249, 11)
+columns: ['name', 'alpha-2', 'alpha-3', 'country-code', 'iso_3166-2', 'region', 'sub-region', 'intermediate-region', 'region-code', 'sub-region-code', 'intermediate-region-code']
+contains any Gleditsch-Ward column (gwno/gw/cow): False
+alpha-3 unique: True | all 3 letters: True
+country-code all 3 digits: True
+sample rows:
+         name alpha-2 alpha-3 country-code
+  Afghanistan      AF     AFG          004
+Åland Islands      AX     ALA          248
+      Albania      AL     ALB          008
+
+================================================================================
+2. Country-year table
+================================================================================
+country-year rows: 2046
+
+Matched via manual dictionary: 24
+Matched exactly: 100
+Matched via parenthetical-stripping fallback (review):
+
+UNMATCHED GED countries: 0
+
+Saved conflict_country_year.csv; rows with no iso3: 0
+
+GW country_id equal to ISO numeric for 0 of 124 matched countries
+    country  gw_country_id  iso_numeric
+Afghanistan            700            4
+    Albania            339            8
+    Algeria            615           12
+     Angola            540           24
+  Argentina            160           32
+    Armenia            371           51
+  Australia            900           36
+    Austria            305           40
+
+================================================================================
+3. Top tables
+================================================================================
+         country  country_id iso3  year  n_events  deaths_best  deaths_low  deaths_high  deaths_civilians
+          Rwanda         517  RWA  1994      2119       772463      347614      1612663            771118
+        Ethiopia         530  ETH  2022       879       165025      164719       173192              2442
+        Ethiopia         530  ETH  2021       730       129516      128300       134497              5504
+         Ukraine         369  UKR  2022      7429        92615       69887       168564             19248
+           Syria         652  SYR  2014     16696        78689       76056        82835             18066
+           Syria         652  SYR  2013     18649        76500       72686        81693             23660
+         Ukraine         369  UKR  2023     10181        75393       59597       135738              2596
+         Ukraine         369  UKR  2024     10369        68116       62559       115424              2366
+           Syria         652  SYR  2015     11382        59609       57299        62017             15551
+           Syria         652  SYR  2016      9472        53891       52024        56218             14293
+           Syria         652  SYR  2012     11825        53699       51500        59441             23290
+        Ethiopia         530  ETH  1990       110        49856       49856        52819               737
+        Ethiopia         530  ETH  2000        77        48666       48641        50100                 0
+           Syria         652  SYR  2017      8071        38517       36401        43064             13290
+     Afghanistan         700  AFG  2021      4512        36386       34262        41097              1750
+DR Congo (Zaire)         490  COD  1996       209        34307       32046        48868             32553
+        Ethiopia         530  ETH  1999        42        30786       30475        33620                16
+     Afghanistan         700  AFG  2019      4682        30435       28505        35335              1759
+          Israel         666  ISR  2023      1200        27434       27366        27555             17869
+     Afghanistan         700  AFG  2018      3724        26895       25152        31458              1859
+
+Top 15 countries, 1989-2024  (saved top15_countries_1989_2024.csv)
+            country iso3  deaths_best  n_events
+             Rwanda  RWA       794117      2604
+           Ethiopia  ETH       504087      5386
+              Syria  SYR       413311     87861
+        Afghanistan  AFG       317793     42220
+            Ukraine  UKR       245068     31547
+             Mexico  MEX       141035     21550
+   DR Congo (Zaire)  COD       139381      8901
+               Iraq  IRQ       127241      9438
+              Sudan  SDN       113439      4556
+            Nigeria  NGA        73822      7418
+Yemen (North Yemen)  YEM        67779      5445
+          Sri Lanka  LKA        65628      4581
+            Somalia  SOM        64575      6868
+ Bosnia-Herzegovina  BIH        63535      9340
+              India  IND        61021     17997
+
+Top 15 countries, 2015-2024  (saved top15_countries_2015_2024.csv)
+            country iso3  deaths_best  n_events
+           Ethiopia  ETH       327850      3729
+            Ukraine  UKR       240122     30244
+              Syria  SYR       200067     39733
+        Afghanistan  AFG       173664     24182
+             Mexico  MEX       103317     15918
+Yemen (North Yemen)  YEM        59085      4419
+             Israel  ISR        49506      4571
+               Iraq  IRQ        41047      4094
+            Nigeria  NGA        38665      5232
+   DR Congo (Zaire)  COD        37625      6192
+            Somalia  SOM        24358      3459
+              Sudan  SDN        23806      2208
+             Brazil  BRA        18844      8105
+       Burkina Faso  BFA        17223      1816
+    Myanmar (Burma)  MMR        14702      6226
+
+Syria by year (2011-2014):
+      n_events  deaths_best
+year                       
+2011       954         4347
+2012     11825        53699
+2013     18649        76500
+2014     16696        78689
+Syria first year in GED: 2004
+
+================================================================================
+4. UCDP/PRIO conflict-year profile
+================================================================================
+rows: 2752 | columns: ['conflict_id', 'location', 'side_a', 'side_a_id', 'side_a_2nd', 'side_b', 'side_b_id', 'side_b_2nd', 'incompatibility', 'territory_name', 'year', 'intensity_level', 'cumulative_intensity', 'type_of_conflict', 'start_date', 'start_prec', 'start_date2', 'start_prec2', 'ep_end', 'ep_end_date', 'ep_end_prec', 'gwno_a', 'gwno_a_2nd', 'gwno_b', 'gwno_b_2nd', 'gwno_loc', 'region', 'version']
+year range: 1946 - 2024
+conflict-year rows per year (first 5 / last 5):
+ year  conflict_year_rows  distinct_conflicts
+ 1946                  17                  17
+ 1947                  14                  14
+ 1948                  20                  20
+ 1949                  21                  21
+ 1950                  18                  18
+ 2020                  57                  57
+ 2021                  54                  54
+ 2022                  56                  56
+ 2023                  59                  59
+ 2024                  61                  61
+
+By intensity_level (1 = minor 25-999 deaths/yr, 2 = war >=1000 per UCDP codebook):
+intensity_level
+1    2066
+2     686
+
+By type_of_conflict (1 extrasystemic, 2 interstate, 3 intrastate, 4 internationalized intrastate):
+type_of_conflict
+1     117
+2     147
+3    2004
+4     484
+
+================================================================================
+5. Figure
+================================================================================
+saved figures/global_deaths_by_violence_type.png
+
+================================================================================
+Done
+================================================================================
+outputs: ['01_applications.log', '01_data_quality_code_values.csv', '01_data_quality_rows_per_year.csv', '02_asylum_country_2015plus.csv', '02_asylum_country_all_time.csv', '02_decisions.log', '02_double_count_applied_by_category.csv', '02_double_count_apptype_x_apppc.csv', '02_double_count_decision_x_apptype.csv', '02_double_count_summary.csv', '02_global_by_year.csv', '02_global_overall.csv', '02_iso_nonstandard.csv', '02_origin_country_2015plus.csv', '02_origin_country_all_time.csv', '02_rows_per_year.csv', '02_share_by_dec_level.csv', '02_share_by_dec_pc.csv', '02_sum_mismatch_top50.csv', '02_top20_asylum_2015plus.csv', '02_top6_origins_by_asylum_2015plus.csv', '03_demographics_profile_by_year.csv', '03_displacement.log', '03_first_nonzero_year_by_population.csv', '03_global_totals_by_year.csv', '03_rows_per_year_forced_displacement.csv', '03_top10_refugee_origins_over_time.csv', '03_top15_idps_by_country.csv', '03_top15_refugee_hosts.csv', '03_top15_refugee_origins.csv', '03_top20_asylum_2015_2019.csv', '03_top20_asylum_2020_latest.csv', '03_top20_asylum_all_time.csv', '03_top20_corridors_all_time.csv', '03_top20_origin_2015_2019.csv', '03_top20_origin_2020_latest.csv', '03_top20_origin_all_time.csv', '03_total_applied_per_year.csv', '03_unknown_origin_share_by_decade.csv', '03_year_by_origin_top10.csv', '04_conflict.log', '05_applications_all_vs_new_by_year.csv', '05_asylum_country_actual_vs_expected.csv', '05_cross_dataset.log', '05_decision_rates_by_level.csv', '05_forecast_comparison.csv', '05_top_origins_apps_vs_deaths.csv', '06_conflict_panel.log', '06_ged_panel_extended.csv', '07_forecast_robustness.log', '07_forecast_stress_tests.csv', '08_applications_robustness.log', '08_low_conflict_share_by_period.csv', '08_stock_change_vs_apps.csv', '09_decision_rate_variants.csv', '09_decisions_robustness.log', '09_leave_one_out_expected_rates.csv', '10_build_app.log', 'conflict_country_year.csv', 'ged_profile_by_year.csv', 'top15_countries_1989_2024.csv', 'top15_countries_2015_2024.csv', 'top20_country_years_deaths_best.csv', 'ucdp_prio_conflicts_by_year.csv']

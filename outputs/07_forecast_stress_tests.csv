@@ -1,0 +1,246 @@
+model,test,R2_log,MAE_log,MAE_persons,WAPE,wMAE_log
+random walk,fixed 2020-24 all origins,0.9043,0.6692,5373.934,0.4894,0.6194
+AR2,fixed 2020-24 all origins,0.9102,0.6907,5275.93,0.4804,0.6543
+"AR2+deaths(l1,l2)",fixed 2020-24 all origins,0.9109,0.6915,5246.1913,0.4777,0.6339
+"AR2+events(l1,l2)",fixed 2020-24 all origins,0.9107,0.6926,5262.9189,0.4792,0.6326
+"AR2+civ deaths(l1,l2)",fixed 2020-24 all origins,0.9105,0.6913,5277.1749,0.4805,0.6369
+"AR2+onesided(l1,l2)",fixed 2020-24 all origins,0.9104,0.6913,5308.8582,0.4834,0.6401
+"AR2+UCDP/PRIO intensity(l1,l2)",fixed 2020-24 all origins,0.9103,0.6919,5280.9055,0.4809,0.6485
+AR2+onset/escal/war dummies(l1),fixed 2020-24 all origins,0.9099,0.6934,5241.1085,0.4773,0.6496
+AR2+ALL lagged conflict,fixed 2020-24 all origins,0.9107,0.6921,5254.1664,0.4785,0.6403
+AR2+ALL same-year conflict [nowcast],fixed 2020-24 all origins,0.9104,0.6922,5246.5422,0.4778,0.6248
+conflict only (lagged),fixed 2020-24 all origins,0.3046,2.2726,11818.9216,1.0762,3.1451
+GBM AR only,fixed 2020-24 all origins,0.9179,0.6858,5192.2967,0.4728,0.6271
+GBM AR+ALL lagged conflict,fixed 2020-24 all origins,0.9183,0.6807,5204.0766,0.4739,0.6197
+GBM AR+ALL same-year [nowcast],fixed 2020-24 all origins,0.9174,0.6917,5395.224,0.4913,0.6288
+random walk,fixed 2020-24 top30 origins (by train volume),0.6557,0.4975,25580.7133,0.472,0.5677
+AR2,fixed 2020-24 top30 origins (by train volume),0.6615,0.4957,25004.8545,0.4614,0.6021
+"AR2+deaths(l1,l2)",fixed 2020-24 top30 origins (by train volume),0.6682,0.4912,24948.6593,0.4604,0.573
+"AR2+events(l1,l2)",fixed 2020-24 top30 origins (by train volume),0.6679,0.4928,25055.1277,0.4623,0.5709
+"AR2+civ deaths(l1,l2)",fixed 2020-24 top30 origins (by train volume),0.6649,0.4909,25111.3774,0.4634,0.5771
+"AR2+onesided(l1,l2)",fixed 2020-24 top30 origins (by train volume),0.6634,0.4917,25286.9881,0.4666,0.5815
+"AR2+UCDP/PRIO intensity(l1,l2)",fixed 2020-24 top30 origins (by train volume),0.6607,0.4959,25054.8418,0.4623,0.5927
+AR2+onset/escal/war dummies(l1),fixed 2020-24 top30 origins (by train volume),0.6613,0.4937,24810.4022,0.4578,0.5934
+AR2+ALL lagged conflict,fixed 2020-24 top30 origins (by train volume),0.6659,0.4931,25054.0045,0.4623,0.5833
+AR2+ALL same-year conflict [nowcast],fixed 2020-24 top30 origins (by train volume),0.6814,0.4885,24863.358,0.4588,0.5578
+conflict only (lagged),fixed 2020-24 top30 origins (by train volume),-8.0427,2.6186,58463.5201,1.0788,2.8237
+GBM AR only,fixed 2020-24 top30 origins (by train volume),0.6251,0.5062,25013.303,0.4615,0.5897
+GBM AR+ALL lagged conflict,fixed 2020-24 top30 origins (by train volume),0.6522,0.491,25384.5955,0.4684,0.5845
+GBM AR+ALL same-year [nowcast],fixed 2020-24 top30 origins (by train volume),0.6492,0.5084,26175.6458,0.483,0.5912
+random walk,fixed 2020-24 excl UKR,0.9043,0.6677,5137.8269,0.476,0.5911
+AR2,fixed 2020-24 excl UKR,0.9101,0.6899,5108.8549,0.4733,0.6296
+"AR2+deaths(l1,l2)",fixed 2020-24 excl UKR,0.9109,0.6901,5036.4289,0.4666,0.6077
+"AR2+events(l1,l2)",fixed 2020-24 excl UKR,0.9107,0.6912,5048.7864,0.4677,0.6066
+"AR2+civ deaths(l1,l2)",fixed 2020-24 excl UKR,0.9105,0.6901,5078.1591,0.4704,0.6107
+"AR2+onesided(l1,l2)",fixed 2020-24 excl UKR,0.9104,0.6904,5123.815,0.4747,0.6136
+"AR2+UCDP/PRIO intensity(l1,l2)",fixed 2020-24 excl UKR,0.9102,0.6909,5099.8038,0.4724,0.6234
+AR2+onset/escal/war dummies(l1),fixed 2020-24 excl UKR,0.9099,0.6924,5059.7357,0.4687,0.6237
+AR2+ALL lagged conflict,fixed 2020-24 excl UKR,0.9107,0.6912,5082.6442,0.4708,0.6146
+AR2+ALL same-year conflict [nowcast],fixed 2020-24 excl UKR,0.9102,0.6913,5047.6888,0.4676,0.6033
+conflict only (lagged),fixed 2020-24 excl UKR,0.3002,2.2764,11190.9093,1.0367,3.1586
+GBM AR only,fixed 2020-24 excl UKR,0.9181,0.6843,4963.3248,0.4598,0.5981
+GBM AR+ALL lagged conflict,fixed 2020-24 excl UKR,0.9186,0.6788,4905.8097,0.4545,0.5907
+GBM AR+ALL same-year [nowcast],fixed 2020-24 excl UKR,0.9172,0.6911,5129.4147,0.4752,0.6125
+random walk,fixed 2022-24 only (post-COVID),0.8941,0.6953,6579.1483,0.4549,0.6216
+AR2,fixed 2022-24 only (post-COVID),0.9038,0.7052,6547.7717,0.4527,0.6787
+"AR2+deaths(l1,l2)",fixed 2022-24 only (post-COVID),0.9047,0.7066,6486.3609,0.4485,0.6555
+"AR2+events(l1,l2)",fixed 2022-24 only (post-COVID),0.9045,0.7071,6493.2919,0.4489,0.6535
+"AR2+civ deaths(l1,l2)",fixed 2022-24 only (post-COVID),0.9042,0.7059,6497.7752,0.4492,0.6584
+"AR2+onesided(l1,l2)",fixed 2022-24 only (post-COVID),0.9041,0.7062,6518.2383,0.4507,0.6608
+"AR2+UCDP/PRIO intensity(l1,l2)",fixed 2022-24 only (post-COVID),0.904,0.7062,6563.7189,0.4538,0.6731
+AR2+onset/escal/war dummies(l1),fixed 2022-24 only (post-COVID),0.9034,0.71,6537.4092,0.452,0.6757
+AR2+ALL lagged conflict,fixed 2022-24 only (post-COVID),0.9045,0.7076,6444.395,0.4456,0.6597
+AR2+ALL same-year conflict [nowcast],fixed 2022-24 only (post-COVID),0.9045,0.7078,6511.3688,0.4502,0.6467
+conflict only (lagged),fixed 2022-24 only (post-COVID),0.273,2.3009,15555.9162,1.0755,3.262
+GBM AR only,fixed 2022-24 only (post-COVID),0.9132,0.6921,6401.2664,0.4426,0.6325
+GBM AR+ALL lagged conflict,fixed 2022-24 only (post-COVID),0.9138,0.6859,6410.9131,0.4432,0.6265
+GBM AR+ALL same-year [nowcast],fixed 2022-24 only (post-COVID),0.9138,0.6991,6817.7967,0.4714,0.6368
+random walk,fixed 2020-24 origin-years apps>=1000,0.7465,0.5317,12671.9041,0.4885,0.6189
+AR2,fixed 2020-24 origin-years apps>=1000,0.7472,0.5406,12421.9362,0.4788,0.654
+"AR2+deaths(l1,l2)",fixed 2020-24 origin-years apps>=1000,0.7481,0.5397,12351.3921,0.4761,0.6333
+"AR2+events(l1,l2)",fixed 2020-24 origin-years apps>=1000,0.7472,0.5413,12391.3594,0.4777,0.632
+"AR2+civ deaths(l1,l2)",fixed 2020-24 origin-years apps>=1000,0.7468,0.5407,12426.2858,0.479,0.6364
+"AR2+onesided(l1,l2)",fixed 2020-24 origin-years apps>=1000,0.7464,0.542,12502.2069,0.4819,0.6397
+"AR2+UCDP/PRIO intensity(l1,l2)",fixed 2020-24 origin-years apps>=1000,0.7471,0.5421,12433.6907,0.4793,0.6481
+AR2+onset/escal/war dummies(l1),fixed 2020-24 origin-years apps>=1000,0.7442,0.5414,12330.2807,0.4753,0.649
+AR2+ALL lagged conflict,fixed 2020-24 origin-years apps>=1000,0.7471,0.5388,12364.4345,0.4766,0.6397
+AR2+ALL same-year conflict [nowcast],fixed 2020-24 origin-years apps>=1000,0.746,0.5429,12356.0721,0.4763,0.6242
+conflict only (lagged),fixed 2020-24 origin-years apps>=1000,-4.3654,2.7331,27592.7067,1.0636,3.1613
+GBM AR only,fixed 2020-24 origin-years apps>=1000,0.7452,0.5353,12228.9419,0.4714,0.6267
+GBM AR+ALL lagged conflict,fixed 2020-24 origin-years apps>=1000,0.7541,0.5247,12263.7201,0.4727,0.6193
+GBM AR+ALL same-year [nowcast],fixed 2020-24 origin-years apps>=1000,0.7472,0.5393,12702.0884,0.4896,0.6283
+random walk,"train 2009-2014, test 2015-2019",0.9576,0.4288,3478.6737,0.3957,0.4573
+AR2,"train 2009-2014, test 2015-2019",0.9585,0.4633,3842.781,0.4371,0.5651
+"AR2+deaths(l1,l2)","train 2009-2014, test 2015-2019",0.9581,0.4708,3983.3387,0.4531,0.5391
+"AR2+events(l1,l2)","train 2009-2014, test 2015-2019",0.9581,0.4694,3934.284,0.4475,0.5295
+"AR2+civ deaths(l1,l2)","train 2009-2014, test 2015-2019",0.9583,0.4692,4058.1802,0.4616,0.5425
+"AR2+onesided(l1,l2)","train 2009-2014, test 2015-2019",0.9584,0.4662,3920.1532,0.4459,0.5421
+"AR2+UCDP/PRIO intensity(l1,l2)","train 2009-2014, test 2015-2019",0.9582,0.4681,3968.6862,0.4514,0.5574
+AR2+onset/escal/war dummies(l1),"train 2009-2014, test 2015-2019",0.9576,0.4702,4093.3445,0.4656,0.5613
+AR2+ALL lagged conflict,"train 2009-2014, test 2015-2019",0.9573,0.4746,4384.8763,0.4988,0.5719
+AR2+ALL same-year conflict [nowcast],"train 2009-2014, test 2015-2019",0.9576,0.4762,4311.9528,0.4905,0.5596
+conflict only (lagged),"train 2009-2014, test 2015-2019",0.3154,2.1849,6702.4261,0.7624,2.5374
+GBM AR only,"train 2009-2014, test 2015-2019",0.9596,0.4878,3405.1607,0.3873,0.502
+GBM AR+ALL lagged conflict,"train 2009-2014, test 2015-2019",0.9589,0.4911,4502.6829,0.5122,0.5693
+GBM AR+ALL same-year [nowcast],"train 2009-2014, test 2015-2019",0.9578,0.4984,4307.4333,0.49,0.5788
+random walk,"train 2009-2011, test 2012-2015",0.929,0.4954,2648.2751,0.4438,0.8293
+AR2,"train 2009-2011, test 2012-2015",0.9342,0.5274,2917.9819,0.489,0.9668
+"AR2+deaths(l1,l2)","train 2009-2011, test 2012-2015",0.9348,0.5289,2859.8237,0.4793,0.94
+"AR2+events(l1,l2)","train 2009-2011, test 2012-2015",0.9348,0.5281,2841.7434,0.4763,0.9339
+"AR2+civ deaths(l1,l2)","train 2009-2011, test 2012-2015",0.9345,0.5287,2876.817,0.4821,0.9468
+"AR2+onesided(l1,l2)","train 2009-2011, test 2012-2015",0.9342,0.5286,2896.4913,0.4854,0.9527
+"AR2+UCDP/PRIO intensity(l1,l2)","train 2009-2011, test 2012-2015",0.9343,0.5289,2938.4653,0.4925,0.9706
+AR2+onset/escal/war dummies(l1),"train 2009-2011, test 2012-2015",0.9344,0.5272,2910.7923,0.4878,0.9634
+AR2+ALL lagged conflict,"train 2009-2011, test 2012-2015",0.9341,0.5314,2950.1338,0.4944,0.9753
+AR2+ALL same-year conflict [nowcast],"train 2009-2011, test 2012-2015",0.9361,0.5288,2904.5924,0.4868,0.8535
+conflict only (lagged),"train 2009-2011, test 2012-2015",0.2849,2.1851,4537.5579,0.7605,2.6849
+GBM AR only,"train 2009-2011, test 2012-2015",0.931,0.5613,2887.8223,0.484,0.9558
+GBM AR+ALL lagged conflict,"train 2009-2011, test 2012-2015",0.9308,0.5684,3006.8413,0.5039,0.9755
+GBM AR+ALL same-year [nowcast],"train 2009-2011, test 2012-2015",0.9324,0.5648,2837.0817,0.4755,0.872
+random walk,"train 2009-2016, test 2017-2019",0.955,0.4351,3213.1722,0.3872,0.428
+AR2,"train 2009-2016, test 2017-2019",0.9563,0.4654,3688.215,0.4444,0.5023
+"AR2+deaths(l1,l2)","train 2009-2016, test 2017-2019",0.9557,0.475,4320.5615,0.5206,0.5432
+"AR2+events(l1,l2)","train 2009-2016, test 2017-2019",0.9559,0.4722,4295.7695,0.5176,0.5325
+"AR2+civ deaths(l1,l2)","train 2009-2016, test 2017-2019",0.956,0.4714,4300.0277,0.5182,0.5318
+"AR2+onesided(l1,l2)","train 2009-2016, test 2017-2019",0.9563,0.4684,4097.2612,0.4937,0.5164
+"AR2+UCDP/PRIO intensity(l1,l2)","train 2009-2016, test 2017-2019",0.956,0.4706,4116.8584,0.4961,0.5407
+AR2+onset/escal/war dummies(l1),"train 2009-2016, test 2017-2019",0.9561,0.4691,4035.3729,0.4863,0.5349
+AR2+ALL lagged conflict,"train 2009-2016, test 2017-2019",0.9558,0.4722,4232.9561,0.5101,0.5458
+AR2+ALL same-year conflict [nowcast],"train 2009-2016, test 2017-2019",0.9552,0.4773,4652.3607,0.5606,0.5558
+conflict only (lagged),"train 2009-2016, test 2017-2019",0.3264,2.1711,7355.8641,0.8864,2.7931
+GBM AR only,"train 2009-2016, test 2017-2019",0.9577,0.4825,3323.2657,0.4005,0.4797
+GBM AR+ALL lagged conflict,"train 2009-2016, test 2017-2019",0.9578,0.4782,3809.4487,0.459,0.5147
+GBM AR+ALL same-year [nowcast],"train 2009-2016, test 2017-2019",0.958,0.4772,4186.7947,0.5045,0.595
+random walk,rolling 2013-24 all,0.9295,0.5474,4084.9673,0.4475,0.6004
+AR2,rolling 2013-24 all,0.9322,0.581,4290.054,0.47,0.677
+"AR2+deaths(l1,l2)",rolling 2013-24 all,0.9325,0.5844,4344.6657,0.476,0.6543
+"AR2+events(l1,l2)",rolling 2013-24 all,0.9325,0.5843,4351.692,0.4768,0.6519
+"AR2+civ deaths(l1,l2)",rolling 2013-24 all,0.9324,0.5834,4390.3998,0.481,0.6588
+"AR2+onesided(l1,l2)",rolling 2013-24 all,0.9324,0.5819,4350.9186,0.4767,0.6611
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling 2013-24 all,0.9322,0.5841,4347.4254,0.4763,0.6694
+AR2+onset/escal/war dummies(l1),rolling 2013-24 all,0.9319,0.5846,4360.9364,0.4778,0.67
+AR2+ALL lagged conflict,rolling 2013-24 all,0.9322,0.5855,4455.7907,0.4882,0.668
+AR2+ALL same-year conflict [nowcast],rolling 2013-24 all,0.9327,0.5854,4500.2602,0.493,0.6411
+conflict only (lagged),rolling 2013-24 all,0.3131,2.2169,8537.9281,0.9354,2.8549
+GBM AR only,rolling 2013-24 all,0.9369,0.5853,4079.1106,0.4469,0.6429
+GBM AR+ALL lagged conflict,rolling 2013-24 all,0.9374,0.5792,4444.0823,0.4869,0.6431
+GBM AR+ALL same-year [nowcast],rolling 2013-24 all,0.9372,0.5845,4474.7693,0.4902,0.6419
+random walk,rolling 2013-24 top30 (by <=2012 volume),0.8075,0.4062,15271.2472,0.4019,0.4751
+AR2,rolling 2013-24 top30 (by <=2012 volume),0.7885,0.4342,16240.1667,0.4274,0.5481
+"AR2+deaths(l1,l2)",rolling 2013-24 top30 (by <=2012 volume),0.7965,0.4257,16632.0313,0.4377,0.5129
+"AR2+events(l1,l2)",rolling 2013-24 top30 (by <=2012 volume),0.7954,0.4287,16756.0809,0.441,0.5162
+"AR2+civ deaths(l1,l2)",rolling 2013-24 top30 (by <=2012 volume),0.7927,0.4283,16894.8808,0.4446,0.5211
+"AR2+onesided(l1,l2)",rolling 2013-24 top30 (by <=2012 volume),0.7937,0.4268,16656.1471,0.4383,0.5212
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling 2013-24 top30 (by <=2012 volume),0.7894,0.434,16596.5761,0.4368,0.5325
+AR2+onset/escal/war dummies(l1),rolling 2013-24 top30 (by <=2012 volume),0.793,0.4288,16250.7559,0.4277,0.5291
+AR2+ALL lagged conflict,rolling 2013-24 top30 (by <=2012 volume),0.7923,0.4285,16699.2796,0.4395,0.5283
+AR2+ALL same-year conflict [nowcast],rolling 2013-24 top30 (by <=2012 volume),0.7916,0.4348,17649.3496,0.4645,0.5198
+conflict only (lagged),rolling 2013-24 top30 (by <=2012 volume),-5.1763,2.4007,31593.3239,0.8314,1.9419
+GBM AR only,rolling 2013-24 top30 (by <=2012 volume),0.7762,0.4443,15772.1741,0.4151,0.5272
+GBM AR+ALL lagged conflict,rolling 2013-24 top30 (by <=2012 volume),0.7881,0.4316,18148.7423,0.4776,0.5351
+GBM AR+ALL same-year [nowcast],rolling 2013-24 top30 (by <=2012 volume),0.7798,0.4496,18274.0735,0.4809,0.5453
+random walk,rolling 2013-19 (pre-COVID),0.9477,0.4604,3164.2768,0.4055,0.5813
+AR2,rolling 2013-19 (pre-COVID),0.9501,0.4926,3486.9221,0.4468,0.6706
+"AR2+deaths(l1,l2)",rolling 2013-19 (pre-COVID),0.95,0.4981,3598.3047,0.4611,0.6466
+"AR2+events(l1,l2)",rolling 2013-19 (pre-COVID),0.9501,0.497,3591.9794,0.4603,0.6414
+"AR2+civ deaths(l1,l2)",rolling 2013-19 (pre-COVID),0.9501,0.4961,3640.9175,0.4666,0.649
+"AR2+onesided(l1,l2)",rolling 2013-19 (pre-COVID),0.9502,0.4937,3556.9821,0.4558,0.6509
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling 2013-19 (pre-COVID),0.9499,0.4973,3592.6741,0.4604,0.6632
+AR2+onset/escal/war dummies(l1),rolling 2013-19 (pre-COVID),0.9496,0.4971,3632.96,0.4656,0.6618
+AR2+ALL lagged conflict,rolling 2013-19 (pre-COVID),0.9495,0.4999,3788.6523,0.4855,0.6669
+AR2+ALL same-year conflict [nowcast],rolling 2013-19 (pre-COVID),0.9506,0.4996,3872.4382,0.4962,0.631
+conflict only (lagged),rolling 2013-19 (pre-COVID),0.3136,2.1804,6265.7658,0.803,2.5721
+GBM AR only,rolling 2013-19 (pre-COVID),0.9523,0.5044,3181.21,0.4077,0.6313
+GBM AR+ALL lagged conflict,rolling 2013-19 (pre-COVID),0.9529,0.497,3841.289,0.4923,0.6436
+GBM AR+ALL same-year [nowcast],rolling 2013-19 (pre-COVID),0.9535,0.5024,3745.7453,0.48,0.6182
+random walk,"rolling 2013-24 excl 2020,2021",0.9324,0.5309,4188.7383,0.4274,0.5992
+AR2,"rolling 2013-24 excl 2020,2021",0.9355,0.564,4475.9913,0.4567,0.6887
+"AR2+deaths(l1,l2)","rolling 2013-24 excl 2020,2021",0.9358,0.568,4534.0778,0.4626,0.6642
+"AR2+events(l1,l2)","rolling 2013-24 excl 2020,2021",0.9358,0.5674,4535.8607,0.4628,0.6613
+"AR2+civ deaths(l1,l2)","rolling 2013-24 excl 2020,2021",0.9356,0.5666,4576.2036,0.4669,0.6687
+"AR2+onesided(l1,l2)","rolling 2013-24 excl 2020,2021",0.9357,0.5649,4520.3469,0.4612,0.6705
+"AR2+UCDP/PRIO intensity(l1,l2)","rolling 2013-24 excl 2020,2021",0.9355,0.5674,4547.5567,0.464,0.6811
+AR2+onset/escal/war dummies(l1),"rolling 2013-24 excl 2020,2021",0.9351,0.5683,4575.0579,0.4668,0.6822
+AR2+ALL lagged conflict,"rolling 2013-24 excl 2020,2021",0.9354,0.5693,4651.8766,0.4746,0.6776
+AR2+ALL same-year conflict [nowcast],"rolling 2013-24 excl 2020,2021",0.9362,0.5691,4727.8036,0.4824,0.6506
+conflict only (lagged),"rolling 2013-24 excl 2020,2021",0.3111,2.2143,9008.2812,0.9191,2.8718
+GBM AR only,"rolling 2013-24 excl 2020,2021",0.9401,0.5663,4221.0874,0.4307,0.6463
+GBM AR+ALL lagged conflict,"rolling 2013-24 excl 2020,2021",0.9406,0.5608,4646.138,0.474,0.6447
+GBM AR+ALL same-year [nowcast],"rolling 2013-24 excl 2020,2021",0.9408,0.5662,4719.4717,0.4815,0.6465
+random walk,rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.2255,1.1965,27810.2624,0.6848,1.4017
+AR2,rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1745,1.2496,29856.5273,0.7352,1.5531
+"AR2+deaths(l1,l2)",rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1934,1.2247,28688.5786,0.7065,1.469
+"AR2+events(l1,l2)",rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1939,1.225,28710.1244,0.707,1.4683
+"AR2+civ deaths(l1,l2)",rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1924,1.2309,28790.5929,0.709,1.4742
+"AR2+onesided(l1,l2)",rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.191,1.2311,28910.7284,0.7119,1.483
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1819,1.2423,29376.0807,0.7234,1.5163
+AR2+onset/escal/war dummies(l1),rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1746,1.2457,29452.5721,0.7253,1.5262
+AR2+ALL lagged conflict,rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.1792,1.2369,29101.7339,0.7166,1.5042
+AR2+ALL same-year conflict [nowcast],rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.261,1.1904,28240.0232,0.6954,1.3718
+conflict only (lagged),rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],-4.0309,2.8826,34752.7982,0.8558,3.237
+GBM AR only,rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.2349,1.1891,28658.8712,0.7057,1.4797
+GBM AR+ALL lagged conflict,rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.2525,1.1682,27388.2403,0.6744,1.3864
+GBM AR+ALL same-year [nowcast],rolling: surge origin-years (apps>=2x prev & >=1000) [ex-post subset],0.3193,1.114,27069.851,0.6666,1.3228
+random walk,rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8455,0.5509,15410.1,0.5661,0.633
+AR2,rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8321,0.5912,15213.7703,0.5589,0.7883
+"AR2+deaths(l1,l2)",rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8402,0.5815,14366.135,0.5277,0.6376
+"AR2+events(l1,l2)",rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8386,0.5811,14150.1772,0.5198,0.6322
+"AR2+civ deaths(l1,l2)",rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8346,0.5832,14380.288,0.5283,0.661
+"AR2+onesided(l1,l2)",rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8317,0.5793,14616.7633,0.5369,0.7051
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8361,0.5911,14549.5974,0.5345,0.6945
+AR2+onset/escal/war dummies(l1),rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8006,0.6509,16528.7768,0.6072,0.7021
+AR2+ALL lagged conflict,rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8066,0.6428,18121.5401,0.6657,0.7658
+AR2+ALL same-year conflict [nowcast],rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8425,0.5663,14425.458,0.5299,0.6511
+conflict only (lagged),rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.0483,1.4616,28050.7062,1.0304,1.8455
+GBM AR only,rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.848,0.5405,14008.1572,0.5146,0.6218
+GBM AR+ALL lagged conflict,rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8286,0.6034,17023.9383,0.6254,0.6708
+GBM AR+ALL same-year [nowcast],rolling: origin-years following escalation/onset at t-1 [ex-ante subset],0.8364,0.5908,14965.7645,0.5498,0.5566
+random walk,rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.5999,0.754,15178.6341,0.5947,1.4763
+AR2,rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6227,0.7679,15389.7918,0.603,1.5447
+"AR2+deaths(l1,l2)",rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6383,0.7609,15248.8322,0.5974,1.5047
+"AR2+events(l1,l2)",rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6372,0.7599,15100.4029,0.5916,1.4994
+"AR2+civ deaths(l1,l2)",rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6266,0.7711,15274.7709,0.5984,1.5123
+"AR2+onesided(l1,l2)",rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6239,0.7698,15227.8555,0.5966,1.5176
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6332,0.7605,15303.29,0.5996,1.5164
+AR2+onset/escal/war dummies(l1),rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6244,0.7678,15065.8778,0.5903,1.5185
+AR2+ALL lagged conflict,rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6327,0.7737,15594.2708,0.611,1.5394
+AR2+ALL same-year conflict [nowcast],rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6519,0.8153,16374.7116,0.6415,1.2685
+conflict only (lagged),rolling: origin-years with escalation/onset in SAME year [nowcast subset],-0.3164,1.6512,22750.2018,0.8913,3.0354
+GBM AR only,rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6425,0.777,16318.146,0.6393,1.5816
+GBM AR+ALL lagged conflict,rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6658,0.742,14935.5088,0.5852,1.4436
+GBM AR+ALL same-year [nowcast],rolling: origin-years with escalation/onset in SAME year [nowcast subset],0.6789,0.7728,15630.8861,0.6124,1.2895
+RW(h),rolling h=2 2014-24 all,0.8881,0.7607,6146.3954,0.64,1.0081
+AR,rolling h=2 2014-24 all,0.8997,0.777,6196.2969,0.6452,1.0839
+AR+conflict,rolling h=2 2014-24 all,0.8998,0.7817,6591.456,0.6863,1.0795
+RW(h),rolling h=2 top30,0.6247,0.5841,22927.3152,0.5797,0.8199
+AR,rolling h=2 top30,0.5813,0.6243,24349.5996,0.6157,0.9229
+AR+conflict,rolling h=2 top30,0.5797,0.6281,26045.7234,0.6586,0.9089
+RW(h),rolling h=3 2014-24 all,0.8696,0.8589,6749.7138,0.7028,1.2456
+AR,rolling h=3 2014-24 all,0.8823,0.8627,6796.0626,0.7076,1.251
+AR+conflict,rolling h=3 2014-24 all,0.8827,0.8641,7303.3833,0.7604,1.2496
+RW(h),rolling h=3 top30,0.4656,0.7038,26243.2333,0.6636,1.0333
+AR,rolling h=3 top30,0.4536,0.7135,27220.1332,0.6883,1.0552
+AR+conflict,rolling h=3 top30,0.4517,0.7209,29601.2421,0.7485,1.0531
+random walk,"ALT TARGET N+V+NA+NR 2000-24, rolling 2006-24",0.9346,0.5169,2986.978,0.4292,0.5621
+AR2,"ALT TARGET N+V+NA+NR 2000-24, rolling 2006-24",0.9375,0.5444,3128.3462,0.4495,0.665
+"AR2+deaths(l1,l2)","ALT TARGET N+V+NA+NR 2000-24, rolling 2006-24",0.938,0.5475,3119.2883,0.4482,0.6362
+AR2+ALL lagged conflict,"ALT TARGET N+V+NA+NR 2000-24, rolling 2006-24",0.9379,0.5484,3162.2343,0.4544,0.6385
+AR2+ALL same-year conflict [nowcast],"ALT TARGET N+V+NA+NR 2000-24, rolling 2006-24",0.9382,0.5488,3190.3634,0.4585,0.6213
+random walk,"persons only (P), rolling 2013-24",0.9278,0.5649,4043.0415,0.4581,0.6242
+AR2,"persons only (P), rolling 2013-24",0.9306,0.594,4220.5542,0.4782,0.7027
+AR2+ALL lagged conflict,"persons only (P), rolling 2013-24",0.9305,0.5992,4375.9215,0.4958,0.6948
+AR2+ALL same-year conflict [nowcast],"persons only (P), rolling 2013-24",0.9311,0.5995,4431.9144,0.5021,0.664
+random walk,rolling 2013-24 origins with mean>=500/yr (n=101),0.8627,0.4372,8390.4761,0.447,0.6001
+AR2,rolling 2013-24 origins with mean>=500/yr (n=101),0.8514,0.4642,8812.1295,0.4695,0.677
+"AR2+deaths(l1,l2)",rolling 2013-24 origins with mean>=500/yr (n=101),0.8505,0.4679,8925.8374,0.4755,0.6541
+"AR2+events(l1,l2)",rolling 2013-24 origins with mean>=500/yr (n=101),0.8507,0.4673,8940.214,0.4763,0.6517
+"AR2+civ deaths(l1,l2)",rolling 2013-24 origins with mean>=500/yr (n=101),0.8504,0.467,9020.5888,0.4806,0.6587
+"AR2+onesided(l1,l2)",rolling 2013-24 origins with mean>=500/yr (n=101),0.8511,0.465,8938.8743,0.4762,0.661
+"AR2+UCDP/PRIO intensity(l1,l2)",rolling 2013-24 origins with mean>=500/yr (n=101),0.85,0.4689,8931.1818,0.4758,0.6694
+AR2+onset/escal/war dummies(l1),rolling 2013-24 origins with mean>=500/yr (n=101),0.8481,0.4684,8957.7559,0.4772,0.6699
+AR2+ALL lagged conflict,rolling 2013-24 origins with mean>=500/yr (n=101),0.8484,0.4691,9154.3383,0.4877,0.6679
+AR2+ALL same-year conflict [nowcast],rolling 2013-24 origins with mean>=500/yr (n=101),0.852,0.472,9248.5978,0.4927,0.6409
+conflict only (lagged),rolling 2013-24 origins with mean>=500/yr (n=101),-2.2758,2.5076,17493.0154,0.932,2.8638
+GBM AR only,rolling 2013-24 origins with mean>=500/yr (n=101),0.854,0.4581,8380.9466,0.4465,0.643
+GBM AR+ALL lagged conflict,rolling 2013-24 origins with mean>=500/yr (n=101),0.8563,0.4519,9136.4367,0.4868,0.6432
+GBM AR+ALL same-year [nowcast],rolling 2013-24 origins with mean>=500/yr (n=101),0.8559,0.4625,9198.5888,0.4901,0.642

@@ -1,0 +1,245 @@
+raw origin names with leading/trailing whitespace: ['Curacao ', 'Unknown ']
+
+===== Row structure =====
+exact duplicate rows: 0 | dup on all keys excl applied: 0
+N by decision_level:
+ decision_level
+FI    19356513
+IN     2685230
+EO     2367037
+NA     2273500
+FA     1584844
+TA      611728
+AR      155375
+JR       49377
+RA       26211
+SP        1917
+Name: applied, dtype: int64
+N cells 2006+: 63946 | cells with >1 decision_level: 3676 (0.203 of volume) | >1 app_pc: 1354 (0.055) | >1 procedure: 316 (0.006)
+multi-level N cells: volume by asylum country
+ country_of_asylum
+United States of America    4369092
+Russian Federation           622735
+France                       158620
+Sweden                       128879
+Norway                       107015
+Malaysia                      53296
+Germany                       51076
+Sudan                         41826
+Name: applied, dtype: int64
+multi-level N cells: level combos
+ decision_level
+EO+IN    1810
+AR+FI    1005
+FI+RA     269
+FI+TA     236
+FI+SP     124
+FI+JR     107
+NA+RA      57
+FA+FI      54
+Name: count, dtype: int64
+N by non-FI levels by year share: {2006: 0.17, 2007: 0.23, 2008: 0.14, 2009: 0.22, 2010: 0.19, 2011: 0.29, 2012: 0.23, 2013: 0.24, 2014: 0.42, 2015: 0.5, 2016: 0.54, 2017: 0.36, 2018: 0.27, 2019: 0.24, 2020: 0.33, 2021: 0.19, 2022: 0.38, 2023: 0.38, 2024: 0.28, 2025: 0.08}
+apps by type by year (thousands):
+ application_type      A   FA      J       N    NA    NR     R    RA   SP       V
+year                                                                            
+2000                0.0  0.0    0.0    92.0   0.0   0.0   0.0   0.0  0.0  1001.0
+2001                0.0  0.0    0.0   120.0   0.0   0.0   0.0   0.0  0.0   797.0
+2002                0.0  0.0    0.0   133.0   0.0   0.0   0.0   0.0  0.0   815.0
+2003                0.0  0.0    0.0   109.0   0.0   0.0   0.0   0.0  0.0   731.0
+2004                0.0  0.0    0.0    45.0   0.0   0.0   0.0   0.0  0.0   635.0
+2005                0.0  0.0    0.0    39.0   0.0   0.0   0.0   0.0  0.0   634.0
+2006               43.0  0.0    3.0   434.0  31.0  70.0  28.0   0.0  0.0     0.0
+2007               97.0  5.0    3.0   492.0  15.0  12.0  18.0   0.0  0.0     0.0
+2008               54.0  0.0    0.0   754.0   0.0  40.0  15.0   0.0  0.0     0.0
+2009               61.0  0.0    0.0   762.0   1.0  96.0  17.0   0.0  0.0     0.0
+2010               72.0  0.0    0.0   659.0   0.0  93.0  13.0   0.0  0.0     0.0
+2011               43.0  0.0    0.0   699.0  18.0  58.0  46.0   0.0  1.0     0.0
+2012              128.0  0.0   11.0   695.0  18.0  31.0  40.0   0.0  0.0     0.0
+2013              111.0  0.0    1.0   828.0   9.0  72.0  41.0   0.0  0.0     0.0
+2014              125.0  0.0    1.0  1445.0   0.0   0.0  62.0   0.0  0.0     0.0
+2015              160.0  0.0    3.0  2116.0   0.0   0.0  70.0   0.0  0.0     0.0
+2016              126.0  0.0    1.0  1951.0   0.0   0.0  51.0   0.0  0.0     0.0
+2017              165.0  0.0    1.0  1642.0   0.0   0.0  68.0   0.0  0.0     0.0
+2018              224.0  0.0  134.0  1681.0   0.0   0.0  52.0   0.0  0.0     0.0
+2019              212.0  0.0    1.0  1959.0   0.0   5.0  69.0   0.0  0.0     0.0
+2020              152.0  0.0    0.0  1070.0   0.0   4.0  44.0   0.0  0.0     0.0
+2021              180.0  0.0   63.0  1390.0   0.0  11.0  80.0   0.0  0.0     0.0
+2022              177.0  0.0   79.0  2555.0   0.0  20.0  74.0   0.0  0.0     0.0
+2023              191.0  0.0    0.0  3538.0   0.0  43.0  59.0  19.0  0.0     0.0
+2024              283.0  0.0    0.0  3031.0   0.0  19.0  65.0  24.0  0.0     0.0
+2025              184.0  0.0    0.0   873.0   0.0  17.0  34.0  17.0  0.0     0.0
+N cases(C) share by year: {2000: 1.0, 2001: 1.0, 2002: 0.44, 2003: 0.398, 2004: 0.621, 2005: 0.618, 2006: 0.065, 2007: 0.068, 2008: 0.053, 2009: 0.035, 2010: 0.045, 2011: 0.061, 2012: 0.062, 2013: 0.071, 2014: 0.045, 2015: 0.043, 2016: 0.064, 2017: 0.087, 2018: 0.058, 2019: 0.048, 2020: 0.083, 2021: nan, 2022: 0.0, 2023: 0.0, 2024: nan, 2025: nan}
+
+===== Growth vs reporting coverage =====
+asylum countries reporting any row / type-N row per year:
+ year  2000  2001  2002  2003  2004  2005  2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024  2025
+any    137   139   141   138   137   138   143   145   145   148   148   152   154   154   150   152   155   153   152   154   144   143   144   148   154   126
+N        1     1     1     1     1     1   121   127   121   125   125   129   133   142   149   151   155   152   151   152   143   140   142   144   149   121
+balanced panel of asylum countries reporting N every year 2006-2024: n=68; share of 2023 total: 0.690
+   yearly (k): {2006: 302.0, 2007: 322.0, 2008: 375.0, 2009: 417.0, 2010: 347.0, 2011: 416.0, 2012: 404.0, 2013: 447.0, 2014: 860.0, 2015: 1050.0, 2016: 747.0, 2017: 935.0, 2018: 1158.0, 2019: 1455.0, 2020: 768.0, 2021: 914.0, 2022: 1887.0, 2023: 2442.0, 2024: 1940.0}
+   2008-09 avg -> 2023: 6.17x ; -> 2024: 4.90x ; unbalanced: 4.67x
+balanced panel of asylum countries reporting N every year 2008-2024: n=75; share of 2023 total: 0.837
+   yearly (k): {2008: 476.0, 2009: 477.0, 2010: 410.0, 2011: 509.0, 2012: 510.0, 2013: 605.0, 2014: 1111.0, 2015: 1592.0, 2016: 1622.0, 2017: 1293.0, 2018: 1407.0, 2019: 1667.0, 2020: 916.0, 2021: 1140.0, 2022: 2220.0, 2023: 2961.0, 2024: 2350.0}
+   2008-09 avg -> 2023: 6.21x ; -> 2024: 4.93x ; unbalanced: 4.67x
+ratio 2023/avg(2008-09) all: 4.67 | 2023/2015: 1.67 | avg 2022-24 / avg 2015-16: 1.5
+growth 2008-09avg->2023 total: 2779696 | top contributors:
+                          delta  share  first_N_year  avg0809    y2023
+country_of_asylum_iso                                                
+ABW                        0.0  0.000          2012      NaN      NaN
+AFG                       23.5  0.000          2006     13.5     37.0
+AGO                    -1034.5 -0.000          2009   2069.0      NaN
+ALB                       23.0  0.000          2008     10.0     28.0
+ARE                       88.0  0.000          2016      NaN     88.0
+ARG                     1207.5  0.000          2006    804.5   2012.0
+ARM                      681.0  0.000          2006    135.0    816.0
+ATG                        0.0  0.000          2015      NaN      NaN
+AUS                    27077.5  0.010          2006   5474.5  32552.0
+AUT                    59215.0  0.021          2007      NaN  59215.0
+AZE                     -129.0 -0.000          2006    318.0    189.0
+BDI                     -715.0 -0.000          2006   3781.0   3066.0
+countries with NO type-N rows in 2008-09 but rows in 2023: n= 28  2023 volume: 156845 (0.044 of 2023)
+country_of_asylum_iso
+AUT    59215.0
+CIV    33914.0
+KOR    18826.0
+ROU    10124.0
+TUN     7141.0
+ECU     5441.0
+SSD     4708.0
+MRT     4191.0
+Name: 2023, dtype: float64
+USA by year x app type (k):
+ application_type     A      N        
+app_pc               P      C       P
+year                                 
+2000               0.0   92.0     0.0
+2001               0.0  120.0     0.0
+2002               0.0   58.0    74.0
+2003               0.0   43.0    66.0
+2004               0.0   28.0    17.0
+2005               0.0   24.0    15.0
+2006               0.0   24.0    17.0
+2007              15.0   26.0     0.0
+2008               0.0   25.0    14.0
+2009               0.0   25.0    14.0
+2010              15.0   28.0     0.0
+2011              22.0   39.0     0.0
+2012              23.0   43.0     0.0
+2013               0.0   45.0    23.0
+2014               0.0   64.0    32.0
+2015               0.0   91.0    45.0
+2016               0.0  124.0    81.0
+2017               3.0  139.0   123.0
+2018              55.0   97.0   109.0
+2019              60.0   89.0   167.0
+2020              31.0   88.0   119.0
+2021              22.0    0.0   189.0
+2022              22.0    0.0   730.0
+2023              13.0    0.0  1176.0
+2024               5.0    0.0   729.0
+ex-USA N: 2008-09 avg -> 2023: 3.28
+ALL rows: 2023/avg(2008-09): 4.27 | 2023/avg(2000-02): 3.9 | 2023 / 2015: 1.64
+N+V+NA+NR by year (k): {2000: 1092.0, 2001: 917.0, 2002: 948.0, 2003: 840.0, 2004: 680.0, 2005: 673.0, 2006: 535.0, 2007: 518.0, 2008: 795.0, 2009: 859.0, 2010: 752.0, 2011: 775.0, 2012: 744.0, 2013: 910.0, 2014: 1445.0, 2015: 2116.0, 2016: 1951.0, 2017: 1642.0, 2018: 1681.0, 2019: 1964.0, 2020: 1073.0, 2021: 1401.0, 2022: 2575.0, 2023: 3581.0, 2024: 3050.0, 2025: 890.0}
+N reported as cases, top countries total:
+ country_of_asylum
+United States of America                                1311940
+United Kingdom of Great Britain and Northern Ireland      13110
+Rwanda                                                    13006
+Somalia                                                    7839
+Finland                                                    7145
+Australia                                                  3911
+dtype: int64 
+ USA cases by yr: {2000: 91596, 2001: 119955, 2002: 58401, 2003: 43332, 2004: 27906, 2005: 24236, 2006: 24288, 2007: 25650, 2008: 25490, 2009: 24537, 2010: 28438, 2011: 38524, 2012: 43040, 2013: 45366, 2014: 63903, 2015: 90582, 2016: 124234, 2017: 138762, 2018: 96555, 2019: 89467, 2020: 87678, 2022: 0, 2023: 0}
+
+===== 2025 completeness =====
+countries 2024: 154 2025: 126 | in 2024 not 2025: 29 with 2024 volume 770777 (0.225)
+largest missing in 2025:
+ country_of_asylum_iso
+USA    733912.0
+JPN     16919.0
+COL      7051.0
+ISR      6080.0
+YEM      3759.0
+PAN      1204.0
+BFA      1052.0
+HND       163.0
+Name: a24, dtype: float64
+common set n= 125 sum25/sum24 = 0.425 | median ratio: 0.406 | ratio quartiles (countries >=5000 in 2024): {0.1: 0.12, 0.25: 0.27, 0.5: 0.4, 0.75: 0.49, 0.9: 0.62}
+share of countries(>=5000) with ratio >0.8: 0.082 | implied annualised (x2) change on common set: -0.151
+2025 forced displacement rows vs 2024: 6221 6194
+columns for any date/month info: ['year', 'country_of_asylum', 'country_of_origin', 'country_of_asylum_iso', 'country_of_origin_iso', 'procedure_type', 'application_type', 'decision_level', 'app_pc', 'applied']
+
+===== Low-conflict origin share over time / thresholds =====
+Unknown/stateless share of N 2006-24: 0.017
+share from origins with <25 GED deaths: 2006-24 window 0.108 | 2000-24 window 0.100 | 1989-2024 window 0.046
+share from origins with <100 GED deaths: 2006-24 window 0.150 | 2000-24 window 0.115 | 1989-2024 window 0.063
+share from origins with <1000 GED deaths: 2006-24 window 0.392 | 2000-24 window 0.326 | 1989-2024 window 0.157
+share from origins with <5000 GED deaths: 2006-24 window 0.457 | 2000-24 window 0.435 | 1989-2024 window 0.357
+share from origins with <10000 GED deaths: 2006-24 window 0.526 | 2000-24 window 0.487 | 1989-2024 window 0.412
+share from origins with <25000 GED deaths: 2006-24 window 0.608 | 2000-24 window 0.559 | 1989-2024 window 0.494
+         apps_M  share_0_deaths_that_year  share_<25  share_<1000 in trailing 5y  share_<100 in trailing 5y  share_origin<1000 whole 2000-24  share_>=1000 that yr
+per                                                                                                                                                               
+2006-10   3.014                     0.383      0.441                       0.532                      0.286                            0.354                 0.276
+2011-15   5.636                     0.242      0.321                       0.363                      0.265                            0.222                 0.514
+2016-19   7.115                     0.201      0.268                       0.508                      0.257                            0.347                 0.366
+2020-21   2.407                     0.224      0.462                       0.558                      0.345                            0.383                 0.321
+2022-24   9.069                     0.209      0.368                       0.508                      0.318                            0.350                 0.331
+year                 2006  2007  2008  2009  2010  2011  2012  2013  2014  2015  2016  2017  2018  2019  2020  2021  2022  2023  2024
+lt1000_5y            0.47  0.43  0.54  0.57  0.60  0.48  0.44  0.40  0.33  0.31  0.34  0.48  0.58  0.63  0.61  0.52  0.55  0.54  0.44
+origin_lt1000_whole  0.27  0.23  0.35  0.41  0.46  0.32  0.26  0.24  0.19  0.19  0.20  0.29  0.43  0.48  0.42  0.36  0.42  0.34  0.30
+low-conflict(<1000, 2000-24) share, all: 0.326  (volume 27.2M)
+low-conflict(<1000, 2000-24) share, excl USA as asylum: 0.270  (volume 22.7M)
+low-conflict(<1000, 2000-24) share, USA only: 0.610  (volume 4.5M)
+low-conflict(<1000, 2000-24) share, EU-ish: DEU FRA ITA ESP GRC SWE GBR AUT BEL NLD CHE: 0.252  (volume 10.0M)
+largest 'low-conflict' origins (share of all N):
+ {'VEN': 0.074, 'ZWE': 0.023, 'HND': 0.021, 'NIC': 0.021, 'CUB': 0.02, 'CHN': 0.018, 'SLV': 0.015, 'GTM': 0.015, 'SRB': 0.014, 'ALB': 0.01, 'GEO': 0.009, 'PER': 0.006, 'MAR': 0.006, 'SEN': 0.005, 'GHA': 0.004}
+MEX deaths 2006-24 by type: {'d_state': 0, 'd_nonstate': 139257, 'd_onesided': 987} | MEX apps: 406467
+
+===== Stocks vs flows =====
+origin     period  d_refugee_stock  d_refugee_plus_OIP  d_idps  new_apps_in_period  apps/(d_ref+OIP)
+   UKR 2021->2022          5656615             5656615 5060000              150695              0.03
+   UKR 2013->2015           316245              316245 1600000              464296              1.47
+   SYR 2010->2015          4854785             4854785 6563462              681955              0.14
+   VEN 2014->2019            85230             3667432       0              927812              0.25
+   AFG 2020->2023          3808317             3808317  336080              484530              0.13
+   SSD 2012->2017          2352881             2352881 1558283               22571              0.01
+   MMR 2016->2018           654864              654864   -4710               44676              0.07
+   SDN 2022->2024          1257185             1257185 8007253              636176              0.51
+   ERI 2008->2015           221036              221036       0              251050              1.14
+   COD 2015->2024           518599              518599 5350399              509624              0.98
+   SOM 2006->2012           672683              672683  732963              229174              0.34
+   NIC 2017->2023            24016               24016       0              504356             21.00
+   HND 2014->2023            80206               80206  247090              484831              6.04
+      refugees  asylum-seekers      idps  other_people_in_need_of_international_protection
+year                                                                                      
+2010  10548835          835969  14697804                                                 0
+2015  16110276         3223460  37494172                                                 0
+2020  20661846         4184926  48557439                                           3862102
+2024  30958200         8352712  68131711                                           5875359
+2025  30490994         8414659  63852580                                           6064217
+
+-- conflict -> displacement stock (origin-year), rolling one-step 2013-24 --
+refugees+asylum-seekers+OIP stock by origin 
+                     R2_log  MAE_log    WAPE
+RW                  0.9805   0.2630  0.1426
+AR2                 0.9813   0.2621  0.1555
+AR2+lag deaths      0.9814   0.2679  0.1658
+AR2+same-yr deaths  0.9816   0.2728  0.1932
+IDP stock by origin 
+                     R2_log  MAE_log    WAPE
+RW                  0.9254   0.1842  0.1826
+AR2                 0.9257   0.3168  0.4345
+AR2+lag deaths      0.9288   0.3259  0.3536
+AR2+same-yr deaths  0.9302   0.3428  0.3308
+positive annual increase in refugee+AS+OIP stock by origin (flow proxy) 
+                     R2_log  MAE_log    WAPE
+RW                  0.1866   2.0308  1.0902
+AR2                 0.3584   2.3482  0.9838
+AR2+lag deaths      0.3802   2.3379  0.9763
+AR2+same-yr deaths  0.3827   2.3385  0.9731
+positive annual increase in IDP stock (flow proxy) 
+                     R2_log  MAE_log    WAPE
+RW                  0.2490   0.6957  1.2108
+AR2                 0.4027   0.9768  0.9971
+AR2+lag deaths      0.4369   0.9380  0.9977
+AR2+same-yr deaths  0.4640   0.9423  0.9962

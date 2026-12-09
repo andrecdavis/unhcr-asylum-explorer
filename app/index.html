@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNHCR Asylum Explorer</title>
+<meta name="description" content="Results of a UNHCR asylum data exploration: applications, origins, decisions, forecasts and caveats.">
+<style>
+:root{
+  --bg:#f6f6f4; --panel:#ffffff; --text:#1c1c1e; --muted:#5f6368; --line:#dcdcd8; --grid:#ebebe7;
+  --accent:#1f5f8b; --accent2:#b5562f; --grey:#9a9a96; --warn:#7a5a00;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131416; --panel:#1c1e21; --text:#e9e9e7; --muted:#a3a7ad; --line:#2d3035; --grid:#2a2d31;
+    --accent:#7db7e4; --accent2:#eb9a78; --grey:#7b8087; --warn:#e2c46b;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131416; --panel:#1c1e21; --text:#e9e9e7; --muted:#a3a7ad; --line:#2d3035; --grid:#2a2d31;
+  --accent:#7db7e4; --accent2:#eb9a78; --grey:#7b8087; --warn:#e2c46b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:8px 0 4px}
+h2{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:.92rem}
+nav{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:8px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;font-size:.95rem;padding:8px 10px;cursor:pointer;margin-bottom:-1px}
+nav button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.panel{display:none}
+.panel.active{display:block}
+.takeaway{font-size:1.05rem;margin:10px 0 6px}
+.note{color:var(--muted);font-size:.88rem;margin:8px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.tiles .card{margin-top:0}
+.tile .v{font-size:1.6rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.tile .l{font-size:.9rem}
+.tile .s{font-size:.8rem;color:var(--muted)}
+.chart{position:relative;height:320px;width:100%}
+.chart.short{height:300px}
+.controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:4px 0 6px}
+.controls label{font-size:.93rem;display:inline-flex;gap:6px;align-items:center}
+select{font:inherit;font-size:.95rem;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);max-width:100%}
+.tablewrap{overflow-x:auto;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:20px;margin:6px 0}
+li{margin:6px 0}
+code{font-size:.9em}
+.warn{color:var(--warn)}
+footer{color:var(--muted);font-size:.8rem;margin:26px 0 8px}
+@media (max-width:600px){.chart{height:280px}.chart.short{height:300px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>UNHCR Asylum Explorer</h1>
+  <p class="sub">Results of an exploration of UNHCR asylum data (see reports/findings.md). Applications and decisions 2000-2025; conflict deaths from UCDP GED, 1989-2024.</p>
+</header>
+
+<nav role="tablist" aria-label="Sections">
+  <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+  <button role="tab" data-tab="origins" aria-selected="false">Origins</button>
+  <button role="tab" data-tab="decisions" aria-selected="false">Decisions</button>
+  <button role="tab" data-tab="forecast" aria-selected="false">Forecast</button>
+  <button role="tab" data-tab="caveats" aria-selected="false">Caveats</button>
+</nav>
+
+<!-- 1. OVERVIEW -->
+<section class="panel active" id="p-overview" role="tabpanel">
+  <p class="takeaway">New applications rose about 4.7x from 2008-09 to the 2023 peak (0.76M to 3.54M), 3.3x excluding the USA, which supplied 41% of the increase.</p>
+  <div class="tiles" id="tiles"></div>
+  <div class="card">
+    <div class="controls" role="radiogroup" aria-label="Series">
+      <label><input type="radio" name="ov-type" value="all"> All rows</label>
+      <label><input type="radio" name="ov-type" value="new" checked> New only (application type N)</label>
+      <label><input type="checkbox" id="ov-usa" checked> Include USA</label>
+    </div>
+    <div class="chart"><canvas id="ov-chart" role="img" aria-label="Asylum applications per year, 2006 to 2024"></canvas></div>
+    <p class="note" id="ov-note"></p>
+  </div>
+</section>
+
+<!-- 2. ORIGINS -->
+<section class="panel" id="p-origins" role="tabpanel">
+  <p class="takeaway">A third to a half of new claims come from origins without active war, and that share has not risen. Venezuela ties Syria as the largest origin (about 2.03M each, 2006-24).</p>
+  <div class="card">
+    <div class="controls">
+      <label>Origin country <select id="or-select" aria-label="Origin country"></select></label>
+    </div>
+    <div class="chart"><canvas id="or-chart" role="img" aria-label="New applications and conflict deaths by year for the chosen origin"></canvas></div>
+    <p class="note" id="or-note"></p>
+    <div class="tablewrap"><table id="or-table"></table></div>
+  </div>
+  <p class="note" id="or-share"></p>
+</section>
+
+<!-- 3. DECISIONS -->
+<section class="panel" id="p-decisions" role="tabpanel">
+  <p class="takeaway">About half of substantive decisions grant protection, and the rate has risen. 2000-2025: 31% closed without a ruling; of the rest, 32.9% refugee status and 46.5% any protection.</p>
+  <div class="card">
+    <div class="chart"><canvas id="dec-chart" role="img" aria-label="Protection rate and closed share by year, 2000 to 2024"></canvas></div>
+    <p class="note">Protection rate = (recognised + other) / (recognised + other + rejected), all decision levels. Closed share = closed / all decisions.</p>
+  </div>
+
+  <h2>Expected vs actual protection rate, asylum countries 2015-2025</h2>
+  <p class="takeaway" style="font-size:.98rem">Who applies explains about a third of the destination differences in grant rates, not most of them.</p>
+  <div class="card">
+    <div class="chart"><canvas id="sc-chart" role="img" aria-label="Scatter of expected against actual protection rate by asylum country"></canvas></div>
+    <p class="note" id="sc-note"></p>
+    <div class="tablewrap"><table id="gap-table"></table></div>
+  </div>
+</section>
+
+<!-- 4. FORECAST -->
+<section class="panel" id="p-forecast" role="tabpanel">
+  <p class="takeaway">Conflict is related to applications but does not improve a forecast.</p>
+  <p class="note" style="font-size:.95rem;color:var(--text);margin-top:4px">Conflict deaths are related to asylum applications, but adding them does not improve the forecast. Out of sample (train 2008-19, test 2020-24), a random walk scores R² 0.904 and adding conflict gives 0.911.</p>
+  <div class="card">
+    <div class="controls" role="radiogroup" aria-label="Metric">
+      <label><input type="radio" name="fc-metric" value="r2" checked> Out-of-time R² (log scale)</label>
+      <label><input type="radio" name="fc-metric" value="mae"> MAE in persons</label>
+    </div>
+    <div class="chart"><canvas id="fc-chart" role="img" aria-label="Forecast model comparison"></canvas></div>
+    <p class="note">Grey bars are models marked "not a forecast": they use same-year conflict deaths, which are not known in advance. Limits: the random walk itself is poor (45% persons-weighted error), and violence outside UCDP's definition (homicide, repression) was not tested.</p>
+  </div>
+</section>
+
+<!-- 5. CAVEATS -->
+<section class="panel" id="p-caveats" role="tabpanel">
+  <p class="takeaway">Read these limits before using any number in this app.</p>
+  <h2>How to read the files</h2>
+  <ul id="cv-read"></ul>
+  <h2>Not established</h2>
+  <ul id="cv-notest"></ul>
+</section>
+
+<footer>Built by scripts/10_build_app.py from the UNHCR and UCDP CSVs and outputs/. Charts: Chart.js 4.4.1.</footer>
+</div>
+
+<script id="app-data" type="application/json">{"overview":{"years":[2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"all":[608977,642273,863805,937336,837257,865652,923403,1061822,1633278,2349022,2128703,1875359,2091460,2245518,1269579,1724859,2904909,3848894,3421776],"new":[434261,491612,754232,761936,658968,699177,695018,828361,1444704,2116267,1951217,1641683,1680833,1959292,1069861,1390470,2554716,3537780,3031007],"all_exusa":[567905,601856,824477,899277,794301,805089,857329,993577,1537128,2213046,1923902,1610182,1830769,1929621,1031259,1514371,2152216,2659728,2687864],"new_exusa":[393189,465962,714904,723877,630530,660653,651978,760116,1348554,1980291,1746416,1379544,1474956,1703094,862883,1201610,1824317,2361729,2301902]},"origins":[{"iso":"SYR","name":"Syrian Arab Rep.","total":2028078,"apps":[3382,5747,5585,5365,7659,9726,30253,62597,170144,409235,347592,118104,106166,85756,71196,106173,139027,188579,155792],"deaths":[0,0,1,0,0,4347,53699,76500,78689,59609,53891,38517,21730,11208,5690,1948,1671,2187,3616],"dest":[{"name":"Germany","apps":963607,"share":0.4751},{"name":"Austria","apps":129791,"share":0.064},{"name":"Sweden","apps":128814,"share":0.0635},{"name":"Greece","apps":125745,"share":0.062},{"name":"Netherlands (Kingdom of the)","apps":92290,"share":0.0455}]},{"iso":"VEN","name":"Venezuela (Bolivarian Republic of)","total":2025331,"apps":[1130,924,1028,755,777,949,844,1113,4108,10231,34148,111738,341798,429897,147237,92380,264001,314155,268118],"deaths":[22,17,27,27,23,11,33,9,49,32,60,76,94,83,5,20,39,16,12],"dest":[{"name":"United States of America","apps":608369,"share":0.3004},{"name":"Peru","apps":578552,"share":0.2857},{"name":"Spain","apps":293512,"share":0.1449},{"name":"Brazil","apps":240622,"share":0.1188},{"name":"Colombia","apps":59002,"share":0.0291}]},{"iso":"AFG","name":"Afghanistan","total":1850113,"apps":[12157,15220,26736,38902,33969,38530,52452,47334,73471,271093,237893,124881,107444,104584,74452,119503,201366,163661,106465],"deaths":[4982,7037,5661,6499,7151,7563,7783,8131,12549,18018,19025,19784,26895,30435,20834,36386,1574,360,353],"dest":[{"name":"Germany","apps":391932,"share":0.2118},{"name":"T\u00fcrkiye","apps":383856,"share":0.2075},{"name":"France","apps":109529,"share":0.0592},{"name":"Greece","apps":102183,"share":0.0552},{"name":"Austria","apps":98404,"share":0.0532}]},{"iso":"IRQ","name":"Iraq","total":1159330,"apps":[30685,46892,48130,27873,27797,27757,23415,40196,99842,208583,185141,113524,72605,52658,26898,37207,35287,31987,22853],"deaths":[4598,4489,2765,1720,1857,1365,1407,4010,16437,11304,12025,11417,1448,960,945,1014,1027,498,409],"dest":[{"name":"T\u00fcrkiye","apps":293173,"share":0.2529},{"name":"Germany","apps":281655,"share":0.2429},{"name":"Sweden","apps":78449,"share":0.0677},{"name":"Jordan","apps":53569,"share":0.0462},{"name":"Greece","apps":51995,"share":0.0448}]},{"iso":"SDN","name":"Sudan","total":945673,"apps":[10413,5796,9007,9612,11666,13584,12836,8998,21340,24324,26463,24099,32378,24510,13475,22524,38472,194839,441337],"deaths":[2187,1180,1241,2689,1790,2567,1525,1959,1912,2558,1997,548,432,435,627,862,1407,7837,7103],"dest":[{"name":"Egypt","apps":638341,"share":0.675},{"name":"Libya","apps":55246,"share":0.0584},{"name":"France","apps":44096,"share":0.0466},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":32171,"share":0.034},{"name":"Kenya","apps":28138,"share":0.0298}]},{"iso":"SOM","name":"Somalia","total":850097,"apps":[45052,45779,52014,38186,33419,30496,29280,30747,41037,35144,37095,30989,27776,36245,20540,32078,34662,152821,96737],"deaths":[1204,1620,1751,2204,2722,2118,2989,1045,1247,1254,2073,2071,2507,2219,2120,2269,3115,4216,2514],"dest":[{"name":"Kenya","apps":205749,"share":0.242},{"name":"Uganda","apps":97319,"share":0.1145},{"name":"Ethiopia","apps":81193,"share":0.0955},{"name":"Germany","apps":67337,"share":0.0792},{"name":"South Africa","apps":49641,"share":0.0584}]},{"iso":"UKR","name":"Ukraine","total":838669,"apps":[1871,1714,1462,1311,1371,1384,1538,1420,288594,175702,45412,31847,18886,16922,11153,10180,150695,34246,42961],"deaths":[0,0,0,0,0,0,0,0,4946,1894,699,447,243,311,196,208,92615,75393,68116],"dest":[{"name":"Russian Federation","apps":586507,"share":0.6993},{"name":"France","apps":26856,"share":0.032},{"name":"Italy","apps":23021,"share":0.0274},{"name":"United States of America","apps":22458,"share":0.0268},{"name":"Rep. of Moldova","apps":19634,"share":0.0234}]},{"iso":"COD","name":"Dem. Rep. of the Congo","total":838212,"apps":[15466,19649,30618,30889,19607,23224,45715,40621,48051,54748,60700,104661,61094,53960,35113,34497,43256,73408,42935],"deaths":[390,879,1740,5308,1088,552,1838,2197,1624,737,2194,5975,3147,2529,4008,3723,5967,3936,5409],"dest":[{"name":"Uganda","apps":150257,"share":0.1793},{"name":"South Africa","apps":86316,"share":0.103},{"name":"France","apps":82913,"share":0.0989},{"name":"Zambia","apps":78207,"share":0.0933},{"name":"Kenya","apps":71956,"share":0.0858}]},{"iso":"ERI","name":"Eritrea","total":775595,"apps":[10165,33483,62705,43715,11459,12715,30340,32589,59934,60298,59515,49760,42038,35196,22090,29986,37998,80200,61409],"deaths":[0,0,0,0,0,0,0,0,0,0,25,0,0,0,0,0,4,0,0],"dest":[{"name":"Sudan","apps":149958,"share":0.1933},{"name":"Germany","apps":85648,"share":0.1104},{"name":"Uganda","apps":70135,"share":0.0904},{"name":"Switzerland","apps":57733,"share":0.0744},{"name":"Egypt","apps":52733,"share":0.068}]},{"iso":"COL","name":"Colombia","total":732426,"apps":[16769,11218,10331,7955,7522,20995,17089,6708,6193,5856,10406,17061,25483,48268,39312,31904,90475,209876,149005],"deaths":[945,683,643,501,442,227,227,140,157,144,85,107,253,219,196,291,360,534,664],"dest":[{"name":"United States of America","apps":273261,"share":0.3731},{"name":"Spain","apps":216509,"share":0.2956},{"name":"Ecuador","apps":60619,"share":0.0828},{"name":"Canada","apps":42862,"share":0.0585},{"name":"Venezuela (Bolivarian Republic of)","apps":32907,"share":0.0449}]},{"iso":"ZWE","name":"Zimbabwe","total":628233,"apps":[22165,20813,118588,158358,149257,52480,21515,17294,21222,18548,9308,4387,1837,3281,1094,623,2586,2796,2081],"deaths":[0,0,253,0,0,1,1,0,0,0,0,0,4,8,2,0,0,0,0],"dest":[{"name":"South Africa","apps":584737,"share":0.9308},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":22477,"share":0.0358},{"name":"Ireland","apps":4666,"share":0.0074},{"name":"United States of America","apps":4528,"share":0.0072},{"name":"Canada","apps":3987,"share":0.0063}]},{"iso":"PAK","name":"Pakistan","total":601095,"apps":[9986,16611,19408,15309,14106,22100,27794,31244,35215,57571,58496,43425,35802,35789,19927,24109,41226,49998,42979],"deaths":[427,1380,4621,7512,7251,3475,3583,2914,3639,2454,1100,960,483,293,409,452,719,1178,1885],"dest":[{"name":"Italy","apps":118537,"share":0.1972},{"name":"Greece","apps":72882,"share":0.1212},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":63641,"share":0.1059},{"name":"Germany","apps":55088,"share":0.0916},{"name":"South Africa","apps":35406,"share":0.0589}]},{"iso":"HND","name":"Honduras","total":571112,"apps":[1225,409,1446,1510,870,962,1122,4000,7977,16419,24935,34864,41486,78068,52755,59767,79680,96857,66760],"deaths":[0,0,0,0,44,0,18,6,21,71,10,0,2,40,1,10,6,105,5],"dest":[{"name":"United States of America","apps":318160,"share":0.5571},{"name":"Mexico","apps":208603,"share":0.3653},{"name":"Spain","apps":27448,"share":0.0481},{"name":"Canada","apps":4346,"share":0.0076},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":3469,"share":0.0061}]},{"iso":"NIC","name":"Nicaragua","total":570548,"apps":[278,181,424,390,170,203,130,375,469,789,1595,1397,31379,52014,18517,111558,165758,125130,59791],"deaths":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dest":[{"name":"Costa Rica","apps":337775,"share":0.592},{"name":"United States of America","apps":174697,"share":0.3062},{"name":"Spain","apps":19437,"share":0.0341},{"name":"Mexico","apps":18772,"share":0.0329},{"name":"Panama","apps":10424,"share":0.0183}]},{"iso":"CUB","name":"Cuba","total":558029,"apps":[1365,1124,1174,1105,1231,1765,1398,1476,2286,2292,3753,10937,20505,46164,24358,26245,194743,148409,67699],"deaths":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dest":[{"name":"United States of America","apps":306167,"share":0.5487},{"name":"Mexico","apps":78703,"share":0.141},{"name":"Brazil","apps":57098,"share":0.1023},{"name":"Uruguay","apps":44763,"share":0.0802},{"name":"Spain","apps":11974,"share":0.0215}]},{"iso":"NGA","name":"Nigeria","total":552428,"apps":[7168,9438,14805,17120,11709,18558,20154,22441,32033,43555,56351,52029,39181,73410,16329,27341,26431,29237,35138],"deaths":[231,157,432,533,980,1831,2022,3391,10346,9121,3949,3589,3243,2455,3079,3171,2917,3971,3170],"dest":[{"name":"Italy","apps":119059,"share":0.2155},{"name":"Germany","apps":67693,"share":0.1225},{"name":"Niger","apps":58563,"share":0.106},{"name":"Canada","apps":53029,"share":0.096},{"name":"South Africa","apps":44178,"share":0.08}]},{"iso":"HTI","name":"Haiti","total":509202,"apps":[7809,6630,8083,5209,4800,8044,3160,3799,4535,5960,10988,24885,15520,35130,22569,67013,73497,129880,71691],"deaths":[0,0,0,0,0,0,0,0,0,0,0,8,71,1,166,140,236,454,1294],"dest":[{"name":"United States of America","apps":222170,"share":0.4363},{"name":"Mexico","apps":136477,"share":0.268},{"name":"Canada","apps":51477,"share":0.1011},{"name":"France","apps":50824,"share":0.0998},{"name":"Brazil","apps":40543,"share":0.0796}]},{"iso":"CHN","name":"China","total":488058,"apps":[18620,15389,19527,22689,21588,24985,24754,21898,23014,26197,31025,34031,27532,28635,17629,10217,16647,48087,55594],"deaths":[0,0,87,189,0,0,0,0,0,5,0,6,0,0,0,0,0,1,0],"dest":[{"name":"United States of America","apps":271277,"share":0.5558},{"name":"Australia","apps":42032,"share":0.0861},{"name":"France","apps":36018,"share":0.0738},{"name":"Canada","apps":28828,"share":0.0591},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":23381,"share":0.0479}]},{"iso":"ETH","name":"Ethiopia","total":486617,"apps":[16003,20802,24602,41374,13971,20946,24700,25621,30249,28228,38292,25193,23044,16817,11641,24607,24362,34624,41541],"deaths":[430,500,311,590,152,66,391,88,139,307,529,488,713,425,24429,129516,165025,2346,4072],"dest":[{"name":"South Africa","apps":95097,"share":0.1954},{"name":"Kenya","apps":72988,"share":0.15},{"name":"Somalia","apps":55221,"share":0.1135},{"name":"Sudan","apps":38580,"share":0.0793},{"name":"Egypt","apps":33736,"share":0.0693}]},{"iso":"IRN","name":"Iran (Islamic Rep. of)","total":486130,"apps":[10507,9011,12024,13747,16724,20375,21655,22478,22489,42427,61881,35078,35750,33033,15346,20593,29558,36453,27001],"deaths":[61,86,118,208,101,220,17,11,5,25,69,58,92,313,246,82,251,43,222],"dest":[{"name":"Germany","apps":107347,"share":0.2208},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":84105,"share":0.173},{"name":"T\u00fcrkiye","apps":80972,"share":0.1666},{"name":"Canada","apps":29224,"share":0.0601},{"name":"Australia","apps":25542,"share":0.0525}]},{"iso":"TUR","name":"T\u00fcrkiye","total":482072,"apps":[6420,7548,7589,8647,7003,7497,7005,6715,6632,6314,17097,24002,30009,31630,18838,26414,71727,125435,65550],"deaths":[226,502,491,138,234,410,789,75,11,1061,1561,462,461,311,226,132,107,108,43],"dest":[{"name":"Germany","apps":175100,"share":0.3632},{"name":"France","apps":57987,"share":0.1203},{"name":"United States of America","apps":37749,"share":0.0783},{"name":"Canada","apps":28867,"share":0.0599},{"name":"Switzerland","apps":26757,"share":0.0555}]},{"iso":"RUS","name":"Russian Federation","total":446303,"apps":[15289,21825,18706,12463,19307,16682,19883,37032,16455,21072,26728,17579,20451,21908,10807,8989,36318,72060,32749],"deaths":[260,182,410,698,481,396,525,365,176,86,78,53,38,26,33,2,67,204,7819],"dest":[{"name":"United States of America","apps":99925,"share":0.2239},{"name":"Germany","apps":74658,"share":0.1673},{"name":"Poland","apps":73603,"share":0.1649},{"name":"France","apps":57520,"share":0.1289},{"name":"Rep. of Korea","apps":18238,"share":0.0409}]},{"iso":"BGD","name":"Bangladesh","total":425791,"apps":[10073,8427,13308,11796,9153,14155,10779,14903,18476,25174,22263,26394,18656,22940,14458,20644,39696,54519,69977],"deaths":[96,18,13,10,5,0,2,54,2,10,73,48,28,3,5,2,13,12,374],"dest":[{"name":"Italy","apps":120820,"share":0.2838},{"name":"France","apps":70408,"share":0.1654},{"name":"South Africa","apps":52468,"share":0.1232},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":31597,"share":0.0742},{"name":"Greece","apps":27410,"share":0.0644}]},{"iso":"IND","name":"India","total":417944,"apps":[6529,6118,7578,7847,6602,6103,9148,8894,10436,12341,16979,17834,24329,28863,13395,12887,58222,83984,79855],"deaths":[2155,1775,1863,1621,1633,798,801,702,734,622,762,847,952,734,754,521,393,406,552],"dest":[{"name":"United States of America","apps":157248,"share":0.3762},{"name":"Canada","apps":68466,"share":0.1638},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":31802,"share":0.0761},{"name":"Austria","apps":25096,"share":0.06},{"name":"South Africa","apps":23666,"share":0.0566}]},{"iso":"SLV","name":"El Salvador","total":416972,"apps":[2726,837,3584,3169,1818,2040,1834,6533,11549,22671,42879,59383,46752,54320,33221,24962,40957,34523,23214],"deaths":[0,0,0,5,2,0,0,0,0,1,0,1,0,1,0,9,88,0,0],"dest":[{"name":"United States of America","apps":300211,"share":0.72},{"name":"Mexico","apps":54861,"share":0.1316},{"name":"Spain","apps":16030,"share":0.0384},{"name":"Italy","apps":12283,"share":0.0295},{"name":"Costa Rica","apps":7908,"share":0.019}]},{"iso":"MEX","name":"Mexico","total":406467,"apps":[6633,9126,10800,11651,3702,5616,6706,10261,14150,19526,28233,27616,23360,27830,17411,14652,35911,69618,63665],"deaths":[670,1946,3743,5607,6215,4945,5966,4478,3357,4527,4306,9725,11247,10486,13431,15119,12555,10899,11022],"dest":[{"name":"United States of America","apps":307278,"share":0.756},{"name":"Canada","apps":95891,"share":0.2359},{"name":"Spain","apps":1100,"share":0.0027},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":473,"share":0.0012},{"name":"Guatemala","apps":170,"share":0.0004}]},{"iso":"GTM","name":"Guatemala","total":396535,"apps":[1721,1393,2198,2123,1263,1960,1755,5040,9222,16710,26639,36322,34851,56100,40099,27618,45548,50126,35847],"deaths":[0,6,41,1,0,36,0,0,0,24,2,0,0,0,0,1,13,10,29],"dest":[{"name":"United States of America","apps":359507,"share":0.9066},{"name":"Mexico","apps":29007,"share":0.0732},{"name":"Canada","apps":3167,"share":0.008},{"name":"Spain","apps":2624,"share":0.0066},{"name":"Belize","apps":664,"share":0.0017}]},{"iso":"SRB","name":"Serbia and Kosovo: S/RES/1244 (1999)","total":389520,"apps":[9826,15925,15570,17909,35905,23720,23694,33474,55540,88176,18779,11021,8200,6691,3676,3708,4850,5320,7536],"deaths":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dest":[{"name":"Germany","apps":146817,"share":0.3769},{"name":"France","apps":66966,"share":0.1719},{"name":"Hungary","apps":56520,"share":0.1451},{"name":"Sweden","apps":40519,"share":0.104},{"name":"Belgium","apps":18374,"share":0.0472}]},{"iso":"MMR","name":"Myanmar","total":389030,"apps":[5621,14111,18322,10836,28147,18091,22394,57746,27994,23983,19646,21662,23014,24668,7909,21493,13527,14266,15600],"deaths":[452,704,102,225,185,811,971,358,256,705,183,2395,122,587,207,1781,2761,3065,2896],"dest":[{"name":"Malaysia","apps":286904,"share":0.7375},{"name":"India","apps":47871,"share":0.1231},{"name":"Thailand","apps":11905,"share":0.0306},{"name":"United States of America","apps":11353,"share":0.0292},{"name":"Japan","apps":10815,"share":0.0278}]},{"iso":"ALB","name":"Albania","total":280667,"apps":[1808,1572,2090,2472,2307,3475,7741,11354,17087,67439,30112,23256,19934,21025,8450,13482,26810,11642,8611],"deaths":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"dest":[{"name":"Germany","apps":91974,"share":0.3277},{"name":"France","apps":66389,"share":0.2365},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":47996,"share":0.171},{"name":"Greece","apps":17919,"share":0.0638},{"name":"Sweden","apps":10944,"share":0.039}]},{"iso":"GEO","name":"Georgia","total":247996,"apps":[3016,4662,8231,9933,8885,7241,11238,9219,8468,8202,12153,13217,20024,21082,7825,13008,30513,33955,17124],"deaths":[0,0,621,0,3,0,0,0,0,0,0,0,0,0,0,0,0,1,0],"dest":[{"name":"France","apps":51906,"share":0.2093},{"name":"Germany","apps":49851,"share":0.201},{"name":"United States of America","apps":19395,"share":0.0782},{"name":"Greece","apps":18122,"share":0.0731},{"name":"Italy","apps":14912,"share":0.0601}]},{"iso":"BDI","name":"Burundi","total":231486,"apps":[4589,4255,4948,4498,3044,3195,7636,4930,8444,18966,8822,40151,9485,23339,9193,10577,21031,29474,14909],"deaths":[251,79,257,0,0,4,14,16,61,265,93,43,116,75,145,81,48,125,70],"dest":[{"name":"Uganda","apps":46610,"share":0.2014},{"name":"Kenya","apps":43182,"share":0.1865},{"name":"United Rep. of Tanzania","apps":25851,"share":0.1117},{"name":"Dem. Rep. of the Congo","apps":20278,"share":0.0876},{"name":"Malawi","apps":17539,"share":0.0758}]},{"iso":"GIN","name":"Guinea","total":215172,"apps":[2599,3367,4461,5829,6542,7809,5555,6988,11058,6856,15520,20402,15475,13681,10667,10244,11057,21452,35610],"deaths":[15,45,0,160,1,25,9,98,0,3,0,0,0,1,49,1,0,0,0],"dest":[{"name":"France","apps":70575,"share":0.328},{"name":"Germany","apps":27126,"share":0.1261},{"name":"Italy","apps":26741,"share":0.1243},{"name":"United States of America","apps":20155,"share":0.0937},{"name":"Belgium","apps":16811,"share":0.0781}]},{"iso":"BFA","name":"Burkina Faso","total":208169,"apps":[168,477,1101,664,504,1294,757,1000,1244,1884,2731,2318,9614,1157,754,3293,29906,77362,71941],"deaths":[0,0,0,0,0,0,0,0,0,0,26,54,195,1246,1167,1458,2704,6122,4251],"dest":[{"name":"Cote d'Ivoire","apps":64500,"share":0.3098},{"name":"Togo","apps":39363,"share":0.1891},{"name":"Niger","apps":38264,"share":0.1838},{"name":"Italy","apps":14934,"share":0.0717},{"name":"Benin","apps":13751,"share":0.0661}]},{"iso":"CIV","name":"Cote d'Ivoire","total":199892,"apps":[4052,4525,5109,3250,2632,32678,5485,5230,7344,7606,13164,15426,9837,9586,20860,10849,9369,17856,15034],"deaths":[11,3,4,1,80,1256,21,4,0,0,49,0,0,0,3,0,0,0,0],"dest":[{"name":"France","apps":56239,"share":0.2813},{"name":"Italy","apps":41329,"share":0.2068},{"name":"Ghana","apps":22243,"share":0.1113},{"name":"Liberia","apps":10986,"share":0.055},{"name":"Germany","apps":9038,"share":0.0452}]},{"iso":"LKA","name":"Sri Lanka","total":194510,"apps":[6076,9342,11518,12165,11263,10727,11331,9825,8799,8298,10158,10351,7686,9125,4146,3185,7903,17457,25155],"deaths":[2173,2564,8453,10418,0,2,0,5,0,0,0,1,0,255,0,0,0,0,0],"dest":[{"name":"France","apps":41899,"share":0.2154},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":26743,"share":0.1375},{"name":"Canada","apps":22546,"share":0.1159},{"name":"Australia","apps":16329,"share":0.0839},{"name":"Japan","apps":15686,"share":0.0806}]},{"iso":"CMR","name":"Cameroon","total":186495,"apps":[2692,2818,3647,3010,2884,3399,4126,3948,4365,6228,8182,17918,9623,30935,7138,5856,8606,38871,22249],"deaths":[0,0,0,0,0,0,0,1,1047,1263,491,410,1013,868,792,827,667,638,421],"dest":[{"name":"Nigeria","apps":60608,"share":0.325},{"name":"United States of America","apps":21497,"share":0.1153},{"name":"Germany","apps":11939,"share":0.064},{"name":"France","apps":11411,"share":0.0612},{"name":"Italy","apps":10522,"share":0.0564}]},{"iso":"PER","name":"Peru","total":173595,"apps":[1626,457,561,538,389,528,439,434,587,727,1067,1425,2219,7688,6842,4106,19901,69025,55036],"deaths":[11,32,40,54,29,15,0,3,14,9,11,7,0,2,11,20,14,12,0],"dest":[{"name":"United States of America","apps":81898,"share":0.4718},{"name":"Spain","apps":46002,"share":0.265},{"name":"Italy","apps":30683,"share":0.1768},{"name":"Canada","apps":4206,"share":0.0242},{"name":"France","apps":2520,"share":0.0145}]},{"iso":"EGY","name":"Egypt","total":173123,"apps":[1514,1289,2322,1697,2496,4528,6191,10270,7243,6595,7898,8657,8676,8602,5708,8664,18895,32586,29292],"deaths":[2,0,2,1,1,31,75,135,249,991,404,902,692,664,547,124,236,6,0],"dest":[{"name":"Italy","apps":47817,"share":0.2762},{"name":"United States of America","apps":27643,"share":0.1597},{"name":"Greece","apps":17565,"share":0.1015},{"name":"Germany","apps":13093,"share":0.0756},{"name":"United Kingdom of Great Britain and Northern Ireland","apps":8230,"share":0.0475}]},{"iso":"MAR","name":"Morocco","total":167508,"apps":[680,888,997,1256,1344,2337,3141,5147,5009,6338,12545,8935,9302,10982,8268,14689,21225,29170,25255],"deaths":[0,0,0,0,0,17,0,0,0,0,0,0,0,0,2,6,14,5,7],"dest":[{"name":"Italy","apps":28820,"share":0.1721},{"name":"Spain","apps":25117,"share":0.1499},{"name":"Austria","apps":21210,"share":0.1266},{"name":"Germany","apps":20179,"share":0.1205},{"name":"Slovenia","apps":11957,"share":0.0714}]}],"decisions":{"years":[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024],"protection":[0.3533,0.3551,0.2993,0.2724,0.2873,0.3608,0.3851,0.4459,0.4034,0.4651,0.3853,0.3754,0.3746,0.4326,0.5886,0.5763,0.5981,0.4929,0.4413,0.4619,0.4584,0.4839,0.5508,0.5861,0.5506],"closed":[0.2288,0.259,0.2591,0.2848,0.2992,0.3173,0.2798,0.2705,0.2193,0.2118,0.209,0.2498,0.2243,0.2486,0.2506,0.2826,0.4711,0.2595,0.3122,0.2858,0.2745,0.2799,0.3677,0.4374,0.3489]},"scatter":[{"iso":"AUS","name":"Australia","sub":269545,"actual":0.2565,"expected":0.3347,"gap":-0.0782},{"iso":"AUT","name":"Austria","sub":302762,"actual":0.6752,"expected":0.6113,"gap":0.0638},{"iso":"BEL","name":"Belgium","sub":247383,"actual":0.449,"expected":0.5713,"gap":-0.1223},{"iso":"BRA","name":"Brazil","sub":166112,"actual":0.9391,"expected":0.7081,"gap":0.231},{"iso":"CAN","name":"Canada","sub":439046,"actual":0.6255,"expected":0.327,"gap":0.2985},{"iso":"CHE","name":"Switzerland","sub":180712,"actual":0.7159,"expected":0.6046,"gap":0.1112},{"iso":"DEU","name":"Germany","sub":3073207,"actual":0.5544,"expected":0.5977,"gap":-0.0433},{"iso":"EGY","name":"Egypt","sub":134830,"actual":0.7567,"expected":0.7612,"gap":-0.0045},{"iso":"ESP","name":"Spain","sub":600184,"actual":0.4783,"expected":0.5343,"gap":-0.056},{"iso":"FRA","name":"France","sub":1683643,"actual":0.294,"expected":0.4041,"gap":-0.1101},{"iso":"GBR","name":"United Kingdom of Great Britain and Northern Ireland","sub":526484,"actual":0.497,"expected":0.4506,"gap":0.0464},{"iso":"GRC","name":"Greece","sub":424187,"actual":0.5042,"expected":0.5197,"gap":-0.0155},{"iso":"ITA","name":"Italy","sub":738592,"actual":0.3108,"expected":0.2848,"gap":0.0259},{"iso":"JPN","name":"Japan","sub":106639,"actual":0.0618,"expected":0.3785,"gap":-0.3167},{"iso":"MEX","name":"Mexico","sub":204870,"actual":0.7338,"expected":0.3413,"gap":0.3925},{"iso":"MYS","name":"Malaysia","sub":140326,"actual":0.8539,"expected":0.6614,"gap":0.1925},{"iso":"NLD","name":"Netherlands (Kingdom of the)","sub":177511,"actual":0.684,"expected":0.6595,"gap":0.0245},{"iso":"RUS","name":"Russian Federation","sub":322114,"actual":0.9883,"expected":0.4788,"gap":0.5095},{"iso":"SWE","name":"Sweden","sub":432348,"actual":0.3868,"expected":0.5954,"gap":-0.2085},{"iso":"TUR","name":"T\u00fcrkiye","sub":159167,"actual":0.6546,"expected":0.5776,"gap":0.077},{"iso":"UGA","name":"Uganda","sub":330435,"actual":0.885,"expected":0.6708,"gap":0.2142},{"iso":"USA","name":"United States of America","sub":790676,"actual":0.4252,"expected":0.4483,"gap":-0.0232},{"iso":"ZAF","name":"South Africa","sub":247852,"actual":0.1108,"expected":0.4426,"gap":-0.3318}],"forecast":[{"model":"random walk (apps_t-1)","r2":0.904,"mae":5374.0},{"model":"AR: app lags 1-2","r2":0.91,"mae":5320.0},{"model":"conflict only: deaths t, t-1, t-2","r2":0.301,"mae":11873.0},{"model":"AR + lagged deaths (t-1,t-2) [forecastable]","r2":0.911,"mae":5293.0},{"model":"AR + same-year deaths [not a forecast]","r2":0.911,"mae":5286.0}],"stats":{"growth":4.67,"growth_exusa":3.28,"base_2008_09":758084,"new_2023":3537780,"peak_year":2023,"protection_all":0.465,"closed_all":0.3103,"recognised_share":0.3287,"incomplete_missing":29,"incomplete_usa":true,"incomplete_ratio":0.425,"zero_death_share":0.2345,"loo_corr":0.587,"loo_n":23},"caveats":{"read":["Read every CSV with \u003ccode\u003ekeep_default_na=False\u003c/code\u003e. \"NA\" is a valid application-type and decision-level code; default pandas turns 2.6-2.7M applications/decisions into missing values. [01, 02, 05]","Applications and decisions cover 2000-2025, not 1951-2025. Only the displacement-stock file goes back to 1951. [01, 02, 03]","Rows are not unique per year / asylum country / origin. They split by application type, decision level and persons vs cases. Summing all rows gives 38.5M applications; only 29.1M are coded new (type N). [01, 05]","Before 2006 almost every row is coded \"V\", so a consistent new-applications series starts in 2006. [05, 08]","2025 is incomplete: 29 of 2024's reporting countries are missing, including the USA; the countries present in both years sit at 0.42 of 2024. There is no month field, so nothing can be said about whether applications really fell. Exclude 2025 from trends. [08]","\u003ccode\u003egnwo_to_iso_codes.csv\u003c/code\u003e is a plain ISO-3166 table with no Gleditsch-Ward codes. Use \u003ccode\u003eoutputs/conflict_country_year.csv\u003c/code\u003e (GED aggregated by country-year, matched to ISO3 by country name; totals match the raw events file). Known flaws: Gaza deaths sit under ISR, Kosovo under SRB. [04, 06]"],"notest":["Age/sex shares: the breakdown covers only about 57% of the 2024 population, so no demographic finding is reported. [03]","Whether violence not captured by UCDP explains the non-war origins.","Whether overlapping rows at several decision levels represent the same people (20% of new-application volume, mostly the USA). [08]"]}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('app-data').textContent);
+  var S = DATA.stats;
+  var C = {};
+  var current = 'overview';
+
+  function fmtN(n) { return Number(n).toLocaleString('en-US', { maximumFractionDigits: 0 }); }
+  function fmtP(x, d) { return (100 * x).toFixed(d === undefined ? 1 : d) + '%'; }
+  function fmtF(x, d) { return Number(x).toFixed(d); }
+  function signPts(g) { return (g >= 0 ? '+' : '') + (100 * g).toFixed(1); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  function pal() {
+    return { text: css('--text'), muted: css('--muted'), grid: css('--grid'),
+             accent: css('--accent'), accent2: css('--accent2'), grey: css('--grey') };
+  }
+  function setChart(key, id, cfg) {
+    if (typeof Chart === 'undefined') return;
+    if (C[key]) { C[key].destroy(); }
+    C[key] = new Chart(document.getElementById(id), cfg);
+  }
+  function xAxis(p, extra) {
+    return Object.assign({ ticks: { color: p.muted, autoSkip: true, maxRotation: 0 },
+                           grid: { color: p.grid }, border: { color: p.grid } }, extra || {});
+  }
+  function yAxis(p, extra) {
+    return Object.assign({ ticks: { color: p.muted }, grid: { color: p.grid }, border: { color: p.grid } }, extra || {});
+  }
+  function legend(p) { return { labels: { color: p.text, boxWidth: 12 } }; }
+
+  // ---------- tiles and static text
+  function renderTiles() {
+    var t = [
+      [S.growth.toFixed(1) + 'x', 'New applications, 2008-09 average to 2023',
+       S.growth_exusa.toFixed(1) + 'x excluding the USA'],
+      [fmtP(S.protection_all), 'Protection rate, substantive decisions 2000-2025',
+       'Refugee status or other protection'],
+      [fmtP(S.closed_all), 'Decisions closed without a ruling, 2000-2025', 'Share of all decisions'],
+      ['2025', 'Incomplete year, excluded from trends',
+       S.incomplete_missing + ' of 2024 reporting countries missing' + (S.incomplete_usa ? ', incl. USA' : '')]
+    ];
+    document.getElementById('tiles').innerHTML = t.map(function (x) {
+      return '<div class="card tile"><div class="v">' + x[0] + '</div><div class="l">' + x[1] +
+             '</div><div class="s">' + x[2] + '</div></div>';
+    }).join('');
+  }
+
+  // ---------- 1. overview
+  function renderOverview() {
+    var p = pal(), o = DATA.overview;
+    var type = document.querySelector('input[name="ov-type"]:checked').value;
+    var usa = document.getElementById('ov-usa').checked;
+    var key = (type === 'new' ? 'new' : 'all') + (usa ? '' : '_exusa');
+    var label = (type === 'new' ? 'New applications (type N)' : 'All rows') + (usa ? '' : ', excluding USA');
+    setChart('ov', 'ov-chart', {
+      type: 'line',
+      data: { labels: o.years, datasets: [{ label: label, data: o[key], borderColor: p.accent,
+              backgroundColor: p.accent, pointRadius: 3, borderWidth: 2, tension: 0.15 }] },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legend(p), tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + fmtN(c.parsed.y); } } } },
+        scales: {
+          x: xAxis(p),
+          y: yAxis(p, { beginAtZero: true, ticks: { color: p.muted, callback: function (v) { return fmtN(v); } } })
+        }
+      }
+    });
+    document.getElementById('ov-note').textContent =
+      '2025 is not plotted: the file is incomplete. ' + S.incomplete_missing + ' of the 2024 reporting countries are missing' +
+      (S.incomplete_usa ? ', including the USA' : '') + '. New applications (type N) are only valid from 2006.';
+  }
+
+  // ---------- 2. origins
+  function renderOrigins() {
+    var p = pal();
+    var sel = document.getElementById('or-select');
+    var o = DATA.origins.filter(function (x) { return x.iso === sel.value; })[0];
+    setChart('or', 'or-chart', {
+      type: 'bar',
+      data: {
+        labels: DATA.overview.years,
+        datasets: [
+          { type: 'bar', label: 'New applications (left axis)', data: o.apps, backgroundColor: p.accent,
+            yAxisID: 'y', order: 2 },
+          { type: 'line', label: 'Conflict deaths, best estimate (right axis)', data: o.deaths,
+            borderColor: p.accent2, backgroundColor: p.accent2, yAxisID: 'y1', pointRadius: 2,
+            borderWidth: 2, tension: 0.15, order: 1 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legend(p), tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + fmtN(c.parsed.y); } } } },
+        scales: {
+          x: xAxis(p),
+          y: yAxis(p, { beginAtZero: true, position: 'left', ticks: { color: p.muted, callback: function (v) { return fmtN(v); } } }),
+          y1: yAxis(p, { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false },
+                         ticks: { color: p.muted, callback: function (v) { return fmtN(v); } } })
+        }
+      }
+    });
+    document.getElementById('or-note').textContent = o.name + ': ' + fmtN(o.total) +
+      ' new applications, 2006-2024. Bars: new applications per year. Line: conflict deaths per year (UCDP GED best estimate, 0 where no deaths are recorded).';
+    document.getElementById('or-table').innerHTML =
+      '<thead><tr><th>Top 5 destinations (2006-2024)</th><th class="n">New applications</th><th class="n">Share of origin total</th></tr></thead><tbody>' +
+      o.dest.map(function (d) {
+        return '<tr><td>' + esc(d.name) + '</td><td class="n">' + fmtN(d.apps) + '</td><td class="n">' + fmtP(d.share) + '</td></tr>';
+      }).join('') + '</tbody>';
+    document.getElementById('or-share').textContent =
+      'Across all origins, ' + fmtP(S.zero_death_share) + ' of new applications (2006-2024) come from origin-years with zero recorded conflict deaths.';
+  }
+
+  // ---------- 3. decisions
+  function renderDecisions() {
+    var p = pal(), d = DATA.decisions;
+    setChart('dec', 'dec-chart', {
+      type: 'line',
+      data: {
+        labels: d.years,
+        datasets: [
+          { label: 'Protection rate', data: d.protection, borderColor: p.accent, backgroundColor: p.accent, pointRadius: 2, borderWidth: 2, tension: 0.15 },
+          { label: 'Closed share', data: d.closed, borderColor: p.accent2, backgroundColor: p.accent2, pointRadius: 2, borderWidth: 2, tension: 0.15 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: { legend: legend(p), tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + fmtP(c.parsed.y); } } } },
+        scales: {
+          x: xAxis(p),
+          y: yAxis(p, { min: 0, max: 1, ticks: { color: p.muted, callback: function (v) { return fmtP(v, 0); } } })
+        }
+      }
+    });
+
+    var sc = DATA.scatter;
+    var vals = [];
+    sc.forEach(function (s) { vals.push(s.expected, s.actual); });
+    var lo = Math.max(0, Math.floor((Math.min.apply(null, vals) - 0.02) * 20) / 20);
+    var hi = Math.min(1, Math.ceil((Math.max.apply(null, vals) + 0.02) * 20) / 20);
+    setChart('sc', 'sc-chart', {
+      type: 'scatter',
+      data: {
+        datasets: [
+          { label: 'Asylum countries', data: sc.map(function (s) { return { x: s.expected, y: s.actual, name: s.name, gap: s.gap }; }),
+            backgroundColor: p.accent, borderColor: p.accent, pointRadius: 5, pointHoverRadius: 7 },
+          { type: 'line', label: 'Actual = expected', data: [{ x: lo, y: lo }, { x: hi, y: hi }],
+            borderColor: p.muted, borderDash: [6, 4], borderWidth: 1.5, pointRadius: 0, fill: false }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: {
+          legend: legend(p),
+          tooltip: { callbacks: { label: function (c) {
+            var r = c.raw;
+            if (!r.name) { return c.dataset.label; }
+            return r.name + ': actual ' + fmtP(r.y) + ', expected ' + fmtP(r.x) + ', gap ' + signPts(r.gap) + ' pts';
+          } } }
+        },
+        scales: {
+          x: xAxis(p, { min: lo, max: hi, title: { display: true, text: 'Expected protection rate from origin mix (leave-one-out)', color: p.muted },
+                        ticks: { color: p.muted, callback: function (v) { return fmtP(v, 0); } } }),
+          y: yAxis(p, { min: lo, max: hi, title: { display: true, text: 'Actual protection rate', color: p.muted },
+                        ticks: { color: p.muted, callback: function (v) { return fmtP(v, 0); } } })
+        }
+      }
+    });
+    document.getElementById('sc-note').textContent = 'Leave-one-out correlation between actual and expected: ' +
+      fmtF(S.loo_corr, 2) + ' (' + S.loo_n + ' asylum countries with at least 100,000 substantive decisions). Each expected rate uses origin protection rates computed without that country.';
+    var rows = sc.slice().sort(function (a, b) { return b.gap - a.gap; });
+    document.getElementById('gap-table').innerHTML =
+      '<thead><tr><th>Asylum country</th><th class="n">Substantive decisions</th><th class="n">Actual</th><th class="n">Expected</th><th class="n">Gap (pts)</th></tr></thead><tbody>' +
+      rows.map(function (s) {
+        return '<tr><td>' + esc(s.name) + '</td><td class="n">' + fmtN(s.sub) + '</td><td class="n">' + fmtP(s.actual) +
+               '</td><td class="n">' + fmtP(s.expected) + '</td><td class="n">' + signPts(s.gap) + '</td></tr>';
+      }).join('') + '</tbody>';
+  }
+
+  // ---------- 4. forecast
+  function renderForecast() {
+    var p = pal(), f = DATA.forecast;
+    var metric = document.querySelector('input[name="fc-metric"]:checked').value;
+    var isR2 = metric === 'r2';
+    setChart('fc', 'fc-chart', {
+      type: 'bar',
+      data: {
+        labels: f.map(function (m) { return m.model; }),
+        datasets: [{
+          label: isR2 ? 'Out-of-time R² (log scale)' : 'MAE, persons',
+          data: f.map(function (m) { return isR2 ? m.r2 : m.mae; }),
+          backgroundColor: f.map(function (m) { return /not a forecast/.test(m.model) ? p.grey : p.accent; })
+        }]
+      },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: function (c) {
+            return isR2 ? 'R² ' + fmtF(c.parsed.x, 3) : 'MAE ' + fmtN(c.parsed.x) + ' persons';
+          } } }
+        },
+        scales: {
+          x: xAxis(p, isR2 ? { min: 0, max: 1, ticks: { color: p.muted } } : { beginAtZero: true, ticks: { color: p.muted, callback: function (v) { return fmtN(v); } } }),
+          y: yAxis(p, { ticks: { color: p.text, autoSkip: false, font: { size: 11 } }, grid: { display: false } })
+        }
+      }
+    });
+  }
+
+  // ---------- tabs and wiring
+  var RENDER = { overview: renderOverview, origins: renderOrigins, decisions: renderDecisions, forecast: renderForecast };
+
+  function show(name) {
+    current = name;
+    document.querySelectorAll('nav button').forEach(function (b) {
+      b.setAttribute('aria-selected', String(b.getAttribute('data-tab') === name));
+    });
+    document.querySelectorAll('.panel').forEach(function (s) {
+      s.classList.toggle('active', s.id === 'p-' + name);
+    });
+    if (RENDER[name]) { RENDER[name](); }
+  }
+
+  function populate() {
+    var sel = document.getElementById('or-select');
+    sel.innerHTML = DATA.origins.map(function (o) {
+      return '<option value="' + esc(o.iso) + '">' + esc(o.name) + ' (' + fmtN(o.total) + ')</option>';
+    }).join('');
+    sel.value = DATA.origins.some(function (o) { return o.iso === 'SYR'; }) ? 'SYR' : sel.options[0].value;
+  }
+
+  function fillList(id, items) {
+    document.getElementById(id).innerHTML = items.map(function (x) { return '<li>' + x + '</li>'; }).join('');
+  }
+
+  function init() {
+    renderTiles();
+    populate();
+    fillList('cv-read', DATA.caveats.read);
+    fillList('cv-notest', DATA.caveats.notest);
+    document.querySelectorAll('nav button').forEach(function (b) {
+      b.addEventListener('click', function () { show(b.getAttribute('data-tab')); });
+    });
+    document.querySelectorAll('input[name="ov-type"], #ov-usa').forEach(function (el) {
+      el.addEventListener('change', function () { renderOverview(); });
+    });
+    document.getElementById('or-select').addEventListener('change', renderOrigins);
+    document.querySelectorAll('input[name="fc-metric"]').forEach(function (el) {
+      el.addEventListener('change', renderForecast);
+    });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var again = function () { if (RENDER[current]) { RENDER[current](); } };
+      if (mq.addEventListener) { mq.addEventListener('change', again); } else if (mq.addListener) { mq.addListener(again); }
+    }
+    if (typeof Chart === 'undefined') {
+      document.querySelectorAll('.card .chart').forEach(function (el) {
+        el.insertAdjacentHTML('afterend', '<p class="note warn">Chart.js did not load. The charts need internet access to the cdnjs CDN; the tables and text still work.</p>');
+      });
+    }
+    show('overview');
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

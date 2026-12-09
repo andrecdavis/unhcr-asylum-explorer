@@ -1,0 +1,12 @@
+written: app/index.html (47.0 KB)
+2023 new applications: 3,537,780
+2008 / 2009 new applications: 754,232 / 761,936; 2008-09 average: 758,084
+growth 2008-09 avg to 2023: 4.67x (excluding USA: 3.28x); peak year in 2006-24: 2023
+LOO correlation actual vs expected (n=23): 0.587
+global protection rate 2000-2025: 0.4650; closed share: 0.3103; recognised share of substantive: 0.3287
+zero-death origin-year share of new applications 2006-24: 0.2345
+2025: 29 of 2024 countries missing (USA missing: True); both-years ratio 2025/2024: 0.425
+origin totals 2006-24: SYR 2,028,078; VEN 2,025,331; top-40 cutoff 167,508
+gaps (actual - expected) for findings-6 countries: {'ZAF': -0.332, 'JPN': -0.317, 'SWE': -0.208, 'RUS': 0.509, 'MEX': 0.393, 'CAN': 0.298}
+forecast rows: [('random walk (apps_t-1)', 0.904), ('AR: app lags 1-2', 0.91), ('conflict only: deaths t, t-1, t-2', 0.301), ('AR + lagged deaths (t-1,t-2) [forecastable]', 0.911), ('AR + same-year deaths [not a forecast]', 0.911)]
+caveat bullets parsed: read 6 not established 3

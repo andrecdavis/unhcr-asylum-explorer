@@ -1,0 +1,26 @@
+column,value,rows,share_rows,sum_applied
+Procedure Type,G,104522,0.8773,34277049
+Procedure Type,U,13837,0.1161,3894569
+Procedure Type,J,780,0.0065,338185
+Application type,N,69460,0.583,29111732
+Application type,V,18245,0.1531,4612937
+Application type,A,17586,0.1476,2788668
+Application type,R,10205,0.0857,946050
+Application type,NR,2214,0.0186,589896
+Application type,J,713,0.006,301022
+Application type,NA,358,0.003,93482
+Application type,RA,264,0.0022,59360
+Application type,FA,48,0.0004,5751
+Application type,SP,46,0.0004,905
+Decision level,FI,69228,0.5811,22474232
+Decision level,AR,18089,0.1518,3128736
+Decision level,RA,10478,0.0879,1112355
+Decision level,FA,9058,0.076,2585902
+Decision level,IN,3426,0.0288,2685230
+Decision level,EO,3306,0.0277,2441395
+Decision level,JR,2511,0.0211,816365
+Decision level,NA,2187,0.0184,2647462
+Decision level,TA,532,0.0045,612748
+Decision level,SP,324,0.0027,5378
+App_pc,P,112240,0.9421,36158725
+App_pc,C,6899,0.0579,2351078
